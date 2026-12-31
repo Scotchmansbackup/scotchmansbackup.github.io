@@ -26,7 +26,7 @@
 <div class="field"><label for="email">Work email address *</label><input id="email" type="email" autocomplete="email" placeholder="you@yourclub.com.au" required></div>
 <div class="field"><label for="phone">Contact phone *</label><input id="phone" type="tel" autocomplete="tel" required></div>
 <div class="field"><label for="website">Club website</label><input id="website" type="url" placeholder="https://"></div>
-<div class="field full"><label for="proof">Proof of affiliation *</label><input id="proof" type="file" accept=".pdf,.jpg,.jpeg,.png" required><span class="hint">For example, a club staff ID, official club email confirmation, letter of appointment or committee authorisation. Demo preview only: this prototype does not securely upload files.</span></div>
+<div class="field full"><label for="proof">Proof of affiliation *</label><input id="proof" type="file" accept=".pdf,.jpg,.jpeg,.png"><span class="hint">For example, a club staff ID, official club email confirmation, letter of appointment or committee authorisation. Secure proof-file upload is not yet enabled; do not submit sensitive documents through this form yet.</span></div>
 <div class="field full"><label for="details">Additional information</label><textarea id="details" placeholder="Tell us how you are affiliated with the club and why you need administrator access."></textarea></div>
 </div><div class="actions"><button class="btn" type="submit">Submit admin application</button><span class="hint">Submitting opens a sample club page with a pending-review notice.</span></div></form></section>
 <section id="golfView" class="panel hidden"><div class="panelhead"><div><div class="eyebrow">Find a golf club</div><h2>Choose your club</h2><p class="muted small">Search participating Victorian clubs to open their member booking page.</p></div></div><div class="field"><label for="clubSearch">Search by club name or suburb</label><input id="clubSearch" placeholder="e.g. Oakleigh, Brighton, Yarra Yarra"></div><div id="clubList" class="clubgrid" style="margin-top:15px"></div></section>
@@ -51,9 +51,22 @@ function show(view){$('adminView').classList.toggle('hidden',view!=='admin');$('
 function renderClubs(filter=''){const list=$('clubList');const matches=clubs.filter(c=>(c.name+' '+c.suburb+' '+c.region).toLowerCase().includes(filter.toLowerCase()));list.innerHTML=matches.length?matches.map(c=>'<article class="clubcard"><div><h3>'+c.name+'</h3><p>'+c.suburb+' · '+c.region+'</p></div><button class="btn light" data-club="'+c.slug+'">Open club</button></article>').join(''):'<div class="empty">No matching club found. Try another name or suburb.</div>';list.querySelectorAll('[data-club]').forEach(b=>b.addEventListener('click',()=>openClub(b.dataset.club,false)));}
 function openClub(slug,pending){const c=clubs.find(x=>x.slug===slug)||{name:slug,suburb:'Victoria',region:'Victoria',slug};$('clubTitle').textContent=c.name;$('clubSub').textContent=c.suburb+' · '+c.region+' · Club booking page';$('pendingNotice').classList.toggle('hidden',!pending);$('memberLink').value=location.origin+location.pathname+'?club='+encodeURIComponent(c.slug);show('club');history.replaceState({},'', '?club='+encodeURIComponent(c.slug)+(pending?'&application=pending':''));}
 $('golfTab').onclick=()=>{show('golf');history.replaceState({},'',location.pathname);};$('adminTab').onclick=()=>{show('admin');history.replaceState({},'',location.pathname);};$('backBtn').onclick=()=>{show('golf');history.replaceState({},'',location.pathname);};$('clubSearch').addEventListener('input',e=>renderClubs(e.target.value));$('footerGolf').onclick=e=>{e.preventDefault();show('golf');window.scrollTo({top:0,behavior:'smooth'});};$('footerAdmin').onclick=e=>{e.preventDefault();show('admin');window.scrollTo({top:0,behavior:'smooth'});};
-$('applicationForm').addEventListener('submit',e=>{e.preventDefault();const clubName=$('clubName').value.trim();let c=clubs.find(x=>x.name.toLowerCase()===clubName.toLowerCase());if(!c){c={name:clubName,suburb:'Victoria',region:'Victoria',slug:clubName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};clubs.push(c);}openClub(c.slug,true);});
+$('applicationForm').addEventListener('submit',async e=>{e.preventDefault();const submit=e.currentTarget.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Submitting…';try{const clubName=$('clubName').value.trim();const c=await window.saveClubApplication({clubName,role:$('role').value,name:$('applicant').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),website:$('website').value.trim(),details:$('details').value.trim()});if(!c)throw new Error('The application could not be saved. Please try again.');openClub(c.slug,true);}catch(err){alert(err.message||'Unable to submit application.');}finally{submit.disabled=false;submit.textContent='Submit admin application';}});
 $('clubOptions').innerHTML=clubs.map(c=>'<option value="'+c.name+'">').join('');renderClubs();
 const params=new URLSearchParams(location.search);if(params.has('club'))openClub(params.get('club'),params.get('application')==='pending');else show('admin');
 </script>
 <!-- AdSense: after your site is approved, insert Google's official AdSense script in <head> using your own ca-pub publisher ID. Replace the two labelled ad placeholders with approved responsive ad units. Do not publish a placeholder publisher ID. -->
-</body></html>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const supabase = createClient('https://yxzxrtdfzlmkwbngzqgw.supabase.co','sb_publishable_XayGjO05U_bbHm8cqp7IDA_v7oHWQnC');
+window.saveClubApplication = async ({clubName,role,name,email,phone,website,details}) => {
+  const { data: club } = await supabase.from('clubs').select('id,slug,name').eq('name',clubName).eq('status','active').maybeSingle();
+  const payload = {club_id:club?.id ?? null,requested_club_name:club?.name ?? clubName,applicant_name:name,applicant_email:email,applicant_phone:phone,applicant_role:role,club_website:website||null,additional_information:details||null};
+  const { error } = await supabase.from('club_admin_applications').insert(payload);
+  if(error) throw new Error('Application submission failed: '+error.message);
+  const slug=club?.slug ?? clubName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return {slug};
+};
+</script>
+\n</body></html>
