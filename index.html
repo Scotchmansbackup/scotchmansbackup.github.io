@@ -53,6 +53,8 @@
 <footer class="footer"><div class="shell footerinner"><div><strong>Victorian Golf Club Bookings</strong><div class="small">Independent golf club booking directory</div></div><div class="small"><a href="#" id="footerGolf">Find a club</a> · <a href="#" id="footerAdmin">Club administrator application</a></div><div class="small">© 2027 Victorian Golf Club Bookings</div></div></footer>
 <script>
 const clubs=[
+{name:"Oakleigh Golf Club",suburb:"Oakleigh South",region:"Melbourne",slug:"oakleigh"},
+{name:"Brighton Golf Club",suburb:"Hampton",region:"Melbourne",slug:"brighton"},
 {name:"13th Beach Golf Links",suburb:"Victoria",region:"Victoria",slug:"13th-beach-golf-links"},
 {name:"Albert Park Golf Course",suburb:"Victoria",region:"Victoria",slug:"albert-park-golf-course"},
 {name:"Albert Park Women's Golf Club",suburb:"Victoria",region:"Victoria",slug:"albert-park-women-s-golf-club"},
@@ -135,7 +137,7 @@ const clubs=[
 {name:"Garfield Golf Club",suburb:"Victoria",region:"Victoria",slug:"garfield-golf-club"},
 {name:"Geelong Golf Club",suburb:"Victoria",region:"Victoria",slug:"geelong-golf-club"},
 {name:"Gisborne Golf Club",suburb:"Victoria",region:"Victoria",slug:"gisborne-golf-club"},
-{name:"Goonawarra Golf Club",suburb:"Victoria",region:"Victoria",slug:"goonawarra-golf-club"},
+{name:"Goonawarra Golf Club",suburb:"Sunbury",region:"Melbourne",slug:"goonawarra"},
 {name:"Grampians Golf Club",suburb:"Victoria",region:"Victoria",slug:"grampians-golf-club"},
 {name:"Green Acres Golf Club",suburb:"Victoria",region:"Victoria",slug:"green-acres-golf-club"},
 {name:"Growling Frog Golf Course",suburb:"Victoria",region:"Victoria",slug:"growling-frog-golf-course"},
@@ -149,7 +151,7 @@ const clubs=[
 {name:"Hill Top Golf & Country Club",suburb:"Victoria",region:"Victoria",slug:"hill-top-golf-country-club"},
 {name:"Hopetoun Golf Club",suburb:"Victoria",region:"Victoria",slug:"hopetoun-golf-club"},
 {name:"Horsham Golf Club",suburb:"Victoria",region:"Victoria",slug:"horsham-golf-club"},
-{name:"Huntingdale Golf Club",suburb:"Victoria",region:"Victoria",slug:"huntingdale-golf-club"},
+{name:"Huntingdale Golf Club",suburb:"Huntingdale",region:"Melbourne",slug:"huntingdale"},
 {name:"Inglewood Golf Club",suburb:"Victoria",region:"Victoria",slug:"inglewood-golf-club"},
 {name:"Ivanhoe Golf Club",suburb:"Victoria",region:"Victoria",slug:"ivanhoe-golf-club"},
 {name:"Jeparit Golf Club",suburb:"Victoria",region:"Victoria",slug:"jeparit-golf-club"},
@@ -180,7 +182,7 @@ const clubs=[
 {name:"Melbourne Airport Golf Club",suburb:"Victoria",region:"Victoria",slug:"melbourne-airport-golf-club"},
 {name:"Melton Valley Golf Club",suburb:"Victoria",region:"Victoria",slug:"melton-valley-golf-club"},
 {name:"Meredith Golf Club",suburb:"Victoria",region:"Victoria",slug:"meredith-golf-club"},
-{name:"Metropolitan Golf Club",suburb:"Victoria",region:"Victoria",slug:"metropolitan-golf-club"},
+{name:"Metropolitan Golf Club",suburb:"Oakleigh South",region:"Melbourne",slug:"metropolitan"},
 {name:"Midlands Golf Club",suburb:"Victoria",region:"Victoria",slug:"midlands-golf-club"},
 {name:"Mildura Golf Club",suburb:"Victoria",region:"Victoria",slug:"mildura-golf-club"},
 {name:"Minyip Golf Club",suburb:"Victoria",region:"Victoria",slug:"minyip-golf-club"},
@@ -255,7 +257,7 @@ const clubs=[
 {name:"Warragul Golf Club",suburb:"Victoria",region:"Victoria",slug:"warragul-golf-club"},
 {name:"Warrnambool Golf Club",suburb:"Victoria",region:"Victoria",slug:"warrnambool-golf-club"},
 {name:"Waterford Valley Golf Course",suburb:"Victoria",region:"Victoria",slug:"waterford-valley-golf-course"},
-{name:"Wattle Park Golf Club",suburb:"Victoria",region:"Victoria",slug:"wattle-park-golf-club"},
+{name:"Wattle Park Golf Club",suburb:"Burwood",region:"Melbourne",slug:"wattle-park"},
 {name:"Waverley Golf Club",suburb:"Victoria",region:"Victoria",slug:"waverley-golf-club"},
 {name:"Werribee Park Golf Club",suburb:"Victoria",region:"Victoria",slug:"werribee-park-golf-club"},
 {name:"Westgate Golf Course",suburb:"Victoria",region:"Victoria",slug:"westgate-golf-course"},
@@ -267,8 +269,8 @@ const clubs=[
 {name:"Wycheproof Golf Club",suburb:"Victoria",region:"Victoria",slug:"wycheproof-golf-club"},
 {name:"Yackandandah Golf Club",suburb:"Victoria",region:"Victoria",slug:"yackandandah-golf-club"},
 {name:"Yarra Bend Golf Course",suburb:"Victoria",region:"Victoria",slug:"yarra-bend-golf-course"},
-{name:"Yarra Yarra Golf Club",suburb:"Victoria",region:"Victoria",slug:"yarra-yarra-golf-club"},
-{name:"Yering Meadows Golf Club",suburb:"Victoria",region:"Victoria",slug:"yering-meadows-golf-club"}
+{name:"Yarra Yarra Golf Club",suburb:"Bentleigh East",region:"Melbourne",slug:"yarra-yarra"},
+{name:"Yering Meadows Golf Club",suburb:"Yering",region:"Melbourne",slug:"yering-meadows"}
 ];
 const $=id=>document.getElementById(id);
 const tabs={golf:$('golfTab'),admin:$('adminTab')};
