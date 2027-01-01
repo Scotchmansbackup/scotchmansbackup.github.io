@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12372a">
+<meta name="description" content="Find Victorian golf clubs and competitions, or apply to manage your club's booking page.">
+<title>Victorian Golf Club Bookings</title>
+<style>
+:root{--ink:#092b59;--muted:#60738c;--green:#082e63;--green2:#087fce;--lime:#dceeff;--paper:#f4f8fd;--line:#d9e5f2;--white:#fff;--gold:#c58b2a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:0 22px}.topbar{background:#fff;color:#092b59;border-bottom:1px solid #d9e5f2}.topinner{height:auto;min-height:190px;padding:10px 0;display:flex;align-items:center;justify-content:center;gap:18px}.brand{display:flex;align-items:center;justify-content:center;width:100%;max-width:760px}.logo-wordmark{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 12px 20px;width:100%;line-height:1}.logo-acronym{font-size:clamp(54px,10vw,94px);font-weight:950;font-style:italic;letter-spacing:-.075em;color:#082e63}.logo-name{margin-top:8px;font-size:clamp(12px,2.7vw,22px);font-weight:900;letter-spacing:.035em;color:#082e63}.mark{width:68px;height:68px;flex:0 0 68px;border-radius:14px;background:#eef6ff;color:#082e63;display:grid;place-items:center;overflow:hidden}.mark svg{width:100%;height:100%}.topnote{font-size:12px;color:#d2dfd6}.ad{min-height:76px;border:1px dashed #c8d3c8;border-radius:13px;background:#fafcf8;display:flex;align-items:center;justify-content:center;color:#89958b;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0}.hero{padding:42px 0 22px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin:10px 0 12px;max-width:720px}.hero p{color:var(--muted);max-width:650px;margin:0}.switch{display:flex;gap:8px;margin:27px 0 20px;padding:6px;background:#e9eee7;border-radius:14px;width:max-content}.switch button{border:0;background:transparent;color:#526158;padding:11px 24px;border-radius:10px;font-weight:750}.switch button.active{background:var(--green);color:white;box-shadow:0 4px 12px #173b2926}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 12px 30px #173b2908}.panelhead{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}.panel h2{margin:0;font-size:23px;letter-spacing:-.035em}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:13px}.field input,.field select,.field textarea{width:100%;border:1px solid #d7e0d7;background:#fbfcfa;border-radius:10px;padding:12px 13px;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #26734f18}.field textarea{min-height:88px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.btn{border:0;background:var(--green);color:white;border-radius:11px;padding:12px 18px;font-weight:750}.btn:hover{background:#216344}.btn.light{background:#edf3ed;color:var(--green)}.btn.lime{background:var(--lime);color:#173a29}.actions{display:flex;gap:10px;align-items:center;margin-top:19px;flex-wrap:wrap}.notice{padding:15px 17px;border-radius:13px;background:#fff6df;border:1px solid #f0d89d;color:#694a12;margin-bottom:18px}.notice strong{display:block;margin-bottom:3px}.clubhero{border-radius:17px;background:linear-gradient(120deg,#082e63,#087fce);color:#fff;padding:28px;margin:12px 0 20px;position:relative;overflow:hidden}.clubhero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff22;border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 32px #ffffff0c,0 0 0 64px #ffffff08}.clubhero h2{font-size:31px;margin:4px 0;letter-spacing:-.04em}.clubhero p{color:#d5e3d9;margin:0}.tag{display:inline-block;background:#ffffff1c;color:#e5f2e9;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}.clubgrid{display:none!important}.clubcard{display:none!important}.clubcard h3{margin:0 0 3px;font-size:16px}.clubcard p{margin:0;color:var(--muted);font-size:12px}.clubcard button{white-space:nowrap}.hidden{display:none!important}.application-details{margin:12px 0 20px;border:1px solid #d9e5f2;border-radius:14px;padding:0 16px 16px;background:#f8fbff}.application-details summary{list-style:none;cursor:pointer;display:block;margin:14px 0;padding:13px 20px;border-radius:10px;background:#087fce;color:#fff;font-weight:800;text-align:center}.application-details summary::-webkit-details-marker{display:none}.application-details[open] summary{margin-bottom:20px}.footer{background:#082e63;color:#e4f1ff;margin-top:38px;padding:25px 0}.footerinner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer a{color:#e4f1ff;text-decoration:none}.empty{padding:25px;text-align:center;color:var(--muted)}.pill{background:#eaf3e8;color:#245d3f;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}
+@media(max-width:650px){.topinner{min-height:0;padding:5px 0}.logo-wordmark{padding:18px 4px 16px}.logo-name{letter-spacing:0}.shell{padding:0 15px}.topnote{display:none}.hero{padding-top:30px}.panel{padding:18px}.grid,.clubgrid{display:none!important}.switch{width:100%}.switch button{flex:1;padding:11px 12px}.panelhead{display:block}.clubcard{display:none!important}.clubcard button{width:100%}}
+</style>
+<style>.hero,.ad,.footer,#adminView,#golfView,#clubView,#aboutView,#supportView{display:none!important}#platformAdmin{display:block!important;margin:24px 0}.admin-page-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px auto}.admin-page-nav a{padding:10px 15px;border-radius:10px;background:#e7f0fa;color:#092b59;text-decoration:none;font-weight:750}.admin-page-nav a.current{background:#082e63;color:#fff}</style></head>
+<body>
+<header class="topbar"><div class="shell topinner"><div class="brand text-logo" aria-label="Victorian Golf Club Bookings"><div class="logo-wordmark"><span class="logo-acronym">VGCB</span><span class="logo-name">VICTORIAN GOLF CLUB BOOKINGS</span></div></div></div></header>
+<nav class="shell admin-page-nav"><a href="/">Golf</a><a href="/#admin">Club Admin</a><a class="current" href="/platform-admin.html">Platform Admin</a><a href="/#about">About Us</a><a href="/#support">Support</a></nav>
+<div class="shell"><div class="ad" aria-label="Advertisement">Advertisement · Header AdSense placement</div>
+<main>
+<section class="hero"><div class="eyebrow">Temporary booking service for Victorian golfers</div><h1>Golf prevails when technology fails.</h1><p>Due to the current technical difficulties many clubs in Victoria are currently experiencing, we have created a service to keep golfers golfing.</p><p style="margin-top:10px;font-weight:750;color:var(--green)">Find your club. Book a tee time. Get back on the fairway.</p>
+<div class="switch" role="tablist" aria-label="Main sections"><button id="golfTab" role="tab" aria-selected="false">Golf</button><button id="adminTab" role="tab" aria-selected="false">Club admin</button><button id="aboutTab" role="tab" aria-selected="false">About us</button><button id="supportTab" role="tab" aria-selected="false">Support</button></div></section>
+<section id="adminView" class="panel"><div class="panelhead"><div><div class="eyebrow">Club admin</div><h2>Manage your club on VGCB</h2><p class="muted small">Club representatives can apply for access to publish and manage their club's temporary booking page.</p></div></div><details id="adminApplicationPanel" class="application-details"><summary>Apply to become a club admin</summary><div class="panelhead"><div><div class="eyebrow">Club administrator application</div><h2>Verify your club affiliation</h2><p class="muted small">Applications are reviewed by the platform administrator before club management access is granted.</p></div><span class="pill">Approval required</span></div>
+<form id="applicationForm"><div class="grid">
+<div class="field"><label for="clubName">Golf club *</label><select id="clubName" name="clubName" required><option value="">Select your golf club…</option></select><span class="hint">Choose your club from the Victorian directory.</span></div>
+<div class="field"><label for="role">Your position at the club *</label><select id="role" required><option value="">Select position</option><option>Club manager</option><option>General manager</option><option>Golf operations manager</option><option>Club secretary</option><option>Committee member</option><option>Other authorised representative</option></select></div>
+<div class="field"><label for="applicant">Full name *</label><input id="applicant" autocomplete="name" required></div>
+<div class="field"><label for="email">Work email address *</label><input id="email" type="email" autocomplete="email" placeholder="you@yourclub.com.au" required></div>
+<div class="field"><label for="phone">Contact phone *</label><input id="phone" type="tel" autocomplete="tel" required></div>
+<div class="field"><label for="website">Club website</label><input id="website" type="url" placeholder="https://"></div>
+<div class="field full"><label for="proof">Proof of affiliation *</label><input id="proof" type="file" accept=".pdf,.jpg,.jpeg,.png" required><span class="hint">Upload a club staff ID, official club email confirmation, letter of appointment or committee authorisation (PDF, JPG or PNG; maximum 5 MB). Files are stored privately and only platform administrators can access them.</span></div>
+<div class="field full"><label for="details">Additional information</label><textarea id="details" placeholder="Tell us how you are affiliated with the club and why you need administrator access."></textarea></div>
+</div><div class="actions"><button class="btn" type="submit">Submit admin application</button><span class="hint">Submitting opens a sample club page with a pending-review notice.</span></div></form></details>
+<div style="height:1px;background:var(--line);margin:28px 0"></div>
+<section id="clubAdminWorkspace" class="panel" aria-label="Club administrator dashboard" style="margin-top:24px">
+ <div class="eyebrow">Club management</div><h2>Club administrator dashboard</h2>
+ <p class="muted small">Approved club administrators can manage tee sheets and review member booking requests here.</p>
+ <div id="clubAdminLogin" class="grid"><div class="field"><label for="clubAdminEmail">Administrator email</label><input id="clubAdminEmail" type="email" autocomplete="username" placeholder="Your approved club email"></div><div class="field"><label for="clubAdminPassword">Password</label><input id="clubAdminPassword" type="password" autocomplete="current-password"></div><div class="actions"><button class="btn" id="clubAdminSignIn" type="button">Sign in to club dashboard</button><span id="clubAdminLoginStatus" class="hint" role="status"></span></div></div>
+ <div id="clubAdminPanel" class="hidden"><div class="actions" style="justify-content:space-between"><strong id="clubAdminIdentity"></strong><button class="btn light" id="clubAdminSignOut" type="button">Sign out</button></div>
+ <div class="field"><label for="managedClubSelect">Your approved club</label><select id="managedClubSelect"></select></div>
+ <div class="notice" id="clubAdminNotice">You can only manage clubs assigned to your signed-in account.</div>
+ <h3>Create a tee sheet</h3><form id="teeSheetForm"><div class="grid">
+ <div class="field"><label for="sheetTitle">Competition / booking title *</label><input id="sheetTitle" required placeholder="Saturday Stableford"></div>
+ <div class="field"><label for="sheetDate">Play date *</label><input id="sheetDate" type="date" required></div>
+ <div class="field"><label for="sheetCourse">Course / course layout</label><input id="sheetCourse" placeholder="Main course"></div>
+ <div class="field"><label for="sheetType">Booking type *</label><select id="sheetType" required><option value="Members">Members</option><option value="Visitors">Visitors</option><option value="Members and visitors">Members and visitors</option><option value="Competition">Competition</option></select></div>
+ <div class="field"><label for="sheetStart">First tee time *</label><input id="sheetStart" type="time" value="07:00" required></div>
+ <div class="field"><label for="sheetEnd">Last tee time *</label><input id="sheetEnd" type="time" value="11:00" required></div>
+ <div class="field"><label for="sheetInterval">Minutes between tee times</label><select id="sheetInterval"><option>8</option><option selected>10</option><option>12</option><option>15</option></select></div>
+ <div class="field"><label for="sheetCapacity">Players per tee time</label><select id="sheetCapacity"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></div>
+ </div><div class="actions"><button class="btn" type="submit">Create draft tee sheet</button><span id="teeSheetStatus" class="hint" role="status"></span></div></form>
+ <div class="panelhead" style="margin-top:26px"><div><h3>Your tee sheets</h3><p class="muted small">Publish a draft when it is ready for golfers.</p></div><button id="refreshClubSheets" class="btn light" type="button">Refresh</button></div><div id="clubSheetList"><div class="empty">Loading your tee sheets…</div></div>
+ <div class="panelhead" style="margin-top:26px"><div><h3>Member bookings</h3><p class="muted small">Review and update booking requests for your club.</p></div><button id="refreshClubBookings" class="btn light" type="button">Refresh</button></div><div id="clubBookingList"><div class="empty">Select a club to load bookings.</div></div>
+ </div>
+</section>
+<section id="platformAdmin" aria-label="Platform administrator dashboard">
+ <div class="panelhead"><div><div class="eyebrow">Restricted area</div><h2>Platform administrator</h2><p class="muted small">Sign in with the platform owner account to review club applications.</p></div><span class="pill">Owner access only</span></div>
+ <div id="adminLogin">
+  <div class="grid">
+   <div class="field"><label for="adminEmail">Administrator email</label><input id="adminEmail" type="email" value="victoriangolfclubbookings@gmail.com" autocomplete="username"></div>
+   <div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your Supabase account password"></div>
+  </div>
+  <div class="actions"><button class="btn" id="adminSignIn" type="button">Sign in to dashboard</button><span id="adminLoginMessage" class="hint" aria-live="polite"></span></div>
+ </div>
+ <div id="adminWorkspace" class="hidden">
+  <div class="actions" style="justify-content:space-between"><strong id="adminWelcome">Signed in</strong><button class="btn light" id="adminSignOut" type="button">Sign out</button></div>
+  <div class="actions"><span class="pill" id="pendingCount">0 pending</span><button class="btn light" id="refreshApplications" type="button">Refresh applications</button></div>
+  <div id="applicationQueue" style="margin-top:14px"><div class="empty">Loading applications…</div></div><div style="height:1px;background:var(--line);margin:26px 0"></div><div class="panelhead"><div><div class="eyebrow">Support inbox</div><h2>Contact form messages</h2><p class="muted small">Messages sent directly through the website appear here.</p></div><button class="btn light" id="refreshSupport" type="button">Refresh inbox</button></div><div id="supportInbox"><div class="empty">Loading messages…</div></div>
+  <p class="hint">Approval activates the club and assigns club-admin access if the applicant has already created an account with the same email. Email notifications and secure evidence upload are still being connected.</p>
+ </div>
+</section></section>
+<section id="golfView" class="panel hidden"><div class="panelhead"><div><div class="eyebrow">Find your club</div><h2>Choose your club</h2><p class="muted small">Search or select a golf club anywhere in Victoria. Clubs not yet onboarded can still be selected to register interest.</p></div></div><div class="field"><label for="clubSelect">Select from Victorian golf clubs</label><select id="clubSelect"><option value="">Choose a golf club…</option></select><span class="hint" id="clubDirectoryCount"></span></div></section>
+<section id="clubView" class="panel hidden"><div id="pendingNotice" class="notice hidden"><strong>Application being processed</strong>Your club administrator application has been received. This is an example club page while the platform administrator reviews your affiliation. Club management tools and member booking access are not yet enabled.</div><button class="btn light" id="backBtn" type="button">← Back to home</button><div class="clubhero"><span class="tag">VICTORIAN GOLF CLUB</span><h2 id="clubTitle">Oakleigh Golf Club</h2><p id="clubSub">Club member bookings and competition information</p></div><div class="grid"><div><div class="eyebrow">Club booking page</div><h2 style="margin:4px 0 6px">Welcome to your club</h2><p class="muted small">This is a preview of the club's dedicated page. Once approved, the club administrator can publish competitions, manage available places and share a direct member link.</p></div><div class="field"><label>Member booking link</label><input id="memberLink" readonly value="Loading club link"><span class="hint">Share this link with your club members.</span></div></div><div id="bookingArea" style="margin-top:24px"><div class="eyebrow">Live tee sheet</div><h2 style="margin:4px 0 8px">Available bookings</h2><div id="teeSheetList" class="empty">Loading available tee times…</div></div></section>
+<section id="aboutView" class="panel hidden"><div class="eyebrow">About us</div><h2>Built by a golfer, for Victorian golfers.</h2><p class="muted">I am a golfer who has been impacted by the current technical difficulties being experienced by many clubs in Victoria.</p><p class="muted">This service was initially created as a private booking service for my own club. I wanted something simple and easy to use that did not require members to provide any additional personal information just to access the booking service.</p><p class="muted">Members found it straightforward and easy to use, and it provided a practical temporary solution while the club's regular booking programs were offline.</p><p class="muted">That experience inspired me to make the service available to other Victorian golfers and clubs facing similar disruptions. The aim is simple: help golfers find their club, access available tee times and keep playing while normal systems are restored.</p><div class="notice"><strong>Our approach</strong>Simple booking access, minimal information, and a temporary service designed around keeping Victorian golfers on the course.</div></section>
+<section id="supportView" class="panel hidden"><div class="eyebrow">Support</div><h2>How can we help?</h2><p class="muted">Need help finding your club, using a booking page or applying for club administrator access? Start here.</p><div class="switch support-switch" role="tablist" aria-label="Support sections"><button id="helpTab" type="button" role="tab" aria-selected="false">Help</button><button id="contactTab" class="active" type="button" role="tab" aria-selected="true">Message site admin</button></div><div id="helpPanel" class="hidden"><h3>Using the service</h3><ul><li>Select <strong>Golf</strong> and choose your club from the dropdown.</li><li>If your club has joined the service, available published tee times will appear on its page.</li><li>If your club is not yet onboarded, ask an authorised representative to apply through <strong>Club admin</strong>.</li><li>This is a temporary independent service. Your club's normal booking system remains the official source when it is available.</li></ul><p class="muted small">If a tee time or club page is unavailable, please check with the club before travelling.</p></div><div id="contactPanel"><h3>Message the site administrator</h3><p class="muted">Members can contact me directly if they need help with club bookings, finding their club or using VGCB. Please don't include passwords or sensitive personal information.</p><form id="contactForm"><div class="grid"><div class="field"><label for="contactName">Your name</label><input id="contactName" required autocomplete="name"></div><div class="field"><label for="contactEmail">Your email</label><input id="contactEmail" type="email" required autocomplete="email"></div><div class="field full"><label for="contactSubject">Subject</label><input id="contactSubject" required placeholder="How can I help?"></div><div class="field full"><label for="contactMessage">Message</label><textarea id="contactMessage" required placeholder="Describe the problem or support you need…"></textarea></div></div><div class="actions"><button class="btn" type="submit">Send message to site admin</button><span id="contactStatus" class="hint" role="status" aria-live="polite"></span></div></form></div></section>
+</main>
+<div class="ad" aria-label="Advertisement">Advertisement · Footer AdSense placement</div></div>
+<footer class="footer"><div class="shell footerinner"><div><strong>Victorian Golf Club Bookings</strong><div class="small">Independent golf club booking directory</div></div><div class="small"><a href="#" id="footerGolf">Find a club</a> · <a href="#" id="footerAdmin">Club administrator application</a> · <a href="#" id="footerAbout">About us</a> · <a href="#" id="footerSupport">Support</a></div><div class="small">© 2027 Victorian Golf Club Bookings</div></div></footer>
+<script>
+const clubs=[
+{name:"Oakleigh Golf Club",suburb:"Oakleigh South",region:"Melbourne",slug:"oakleigh"},
+{name:"Brighton Golf Club",suburb:"Hampton",region:"Melbourne",slug:"brighton"},
+{name:"13th Beach Golf Links",suburb:"Victoria",region:"Victoria",slug:"13th-beach-golf-links"},
+{name:"Albert Park Golf Course",suburb:"Victoria",region:"Victoria",slug:"albert-park-golf-course"},
+{name:"Albert Park Women's Golf Club",suburb:"Victoria",region:"Victoria",slug:"albert-park-women-s-golf-club"},
+{name:"Altona Lakes Golf Club",suburb:"Victoria",region:"Victoria",slug:"altona-lakes-golf-club"},
+{name:"Anglesea Golf Club",suburb:"Victoria",region:"Victoria",slug:"anglesea-golf-club"},
+{name:"Apollo Bay Golf Club",suburb:"Victoria",region:"Victoria",slug:"apollo-bay-golf-club"},
+{name:"Aspley Golf Club",suburb:"Victoria",region:"Victoria",slug:"aspley-golf-club"},
+{name:"Avoca Golf Club",suburb:"Victoria",region:"Victoria",slug:"avoca-golf-club"},
+{name:"Axedale Golf Club",suburb:"Victoria",region:"Victoria",slug:"axedale-golf-club"},
+{name:"Bacchus Marsh Golf Club",suburb:"Victoria",region:"Victoria",slug:"bacchus-marsh-golf-club"},
+{name:"Bairnsdale Golf Club",suburb:"Victoria",region:"Victoria",slug:"bairnsdale-golf-club"},
+{name:"Ballan Golf Course",suburb:"Victoria",region:"Victoria",slug:"ballan-golf-course"},
+{name:"Ballarat Golf Club",suburb:"Victoria",region:"Victoria",slug:"ballarat-golf-club"},
+{name:"Balmoral Golf Club",suburb:"Victoria",region:"Victoria",slug:"balmoral-golf-club"},
+{name:"Bamawm Golf Club",suburb:"Victoria",region:"Victoria",slug:"bamawm-golf-club"},
+{name:"Barwon Heads Golf Club",suburb:"Victoria",region:"Victoria",slug:"barwon-heads-golf-club"},
+{name:"Barwon Valley Golf Club",suburb:"Victoria",region:"Victoria",slug:"barwon-valley-golf-club"},
+{name:"Bay Views Golf Course",suburb:"Victoria",region:"Victoria",slug:"bay-views-golf-course"},
+{name:"Beaconhills Golf Club",suburb:"Victoria",region:"Victoria",slug:"beaconhills-golf-club"},
+{name:"Beaufort Golf Club",suburb:"Victoria",region:"Victoria",slug:"beaufort-golf-club"},
+{name:"Beeac Golf Club",suburb:"Victoria",region:"Victoria",slug:"beeac-golf-club"},
+{name:"Belvoir Park Golf Club",suburb:"Victoria",region:"Victoria",slug:"belvoir-park-golf-club"},
+{name:"Benalla Golf Club",suburb:"Victoria",region:"Victoria",slug:"benalla-golf-club"},
+{name:"Bendigo Golf Club",suburb:"Victoria",region:"Victoria",slug:"bendigo-golf-club"},
+{name:"Berwick Montuna Golf Club",suburb:"Victoria",region:"Victoria",slug:"berwick-montuna-golf-club"},
+{name:"Birchip Golf Club",suburb:"Victoria",region:"Victoria",slug:"birchip-golf-club"},
+{name:"Birregurra Golf Club",suburb:"Victoria",region:"Victoria",slug:"birregurra-golf-club"},
+{name:"Black Bull Golf Course",suburb:"Victoria",region:"Victoria",slug:"black-bull-golf-course"},
+{name:"Box Hill Golf Club",suburb:"Victoria",region:"Victoria",slug:"box-hill-golf-club"},
+{name:"Bright Country Golf Club",suburb:"Victoria",region:"Victoria",slug:"bright-country-golf-club"},
+{name:"Broadford Golf Club",suburb:"Victoria",region:"Victoria",slug:"broadford-golf-club"},
+{name:"Bundoora Park Golf Course",suburb:"Victoria",region:"Victoria",slug:"bundoora-park-golf-course"},
+{name:"Buninyong Golf Club",suburb:"Victoria",region:"Victoria",slug:"buninyong-golf-club"},
+{name:"Burnley Golf Course",suburb:"Victoria",region:"Victoria",slug:"burnley-golf-course"},
+{name:"Camperdown Golf Club",suburb:"Victoria",region:"Victoria",slug:"camperdown-golf-club"},
+{name:"Capital Golf Club",suburb:"Victoria",region:"Victoria",slug:"capital-golf-club"},
+{name:"Cardinia Beaconhills Golf Links",suburb:"Victoria",region:"Victoria",slug:"cardinia-beaconhills-golf-links"},
+{name:"Carrington Park Golf Club",suburb:"Victoria",region:"Victoria",slug:"carrington-park-golf-club"},
+{name:"Casterton Golf Club",suburb:"Victoria",region:"Victoria",slug:"casterton-golf-club"},
+{name:"Castlemaine Golf Club",suburb:"Victoria",region:"Victoria",slug:"castlemaine-golf-club"},
+{name:"Cathedral Lodge & Golf Club",suburb:"Victoria",region:"Victoria",slug:"cathedral-lodge-golf-club"},
+{name:"Cerberus Golf Club",suburb:"Victoria",region:"Victoria",slug:"cerberus-golf-club"},
+{name:"Ceres Golf Club",suburb:"Victoria",region:"Victoria",slug:"ceres-golf-club"},
+{name:"Chalambar Golf Club",suburb:"Victoria",region:"Victoria",slug:"chalambar-golf-club"},
+{name:"Charlton Golf Club",suburb:"Victoria",region:"Victoria",slug:"charlton-golf-club"},
+{name:"Cheltenham Golf Club",suburb:"Victoria",region:"Victoria",slug:"cheltenham-golf-club"},
+{name:"Churchill Park Golf Club",suburb:"Victoria",region:"Victoria",slug:"churchill-park-golf-club"},
+{name:"Clifton Springs Golf Club",suburb:"Victoria",region:"Victoria",slug:"clifton-springs-golf-club"},
+{name:"Clunes Golf Club",suburb:"Victoria",region:"Victoria",slug:"clunes-golf-club"},
+{name:"Cobden Golf Club",suburb:"Victoria",region:"Victoria",slug:"cobden-golf-club"},
+{name:"Cohuna Golf Club",suburb:"Victoria",region:"Victoria",slug:"cohuna-golf-club"},
+{name:"Colac Golf Club",suburb:"Victoria",region:"Victoria",slug:"colac-golf-club"},
+{name:"Commonwealth Golf Club",suburb:"Victoria",region:"Victoria",slug:"commonwealth-golf-club"},
+{name:"Cornish Links Golf Club",suburb:"Victoria",region:"Victoria",slug:"cornish-links-golf-club"},
+{name:"Craigieburn-Willmott Golf Club",suburb:"Victoria",region:"Victoria",slug:"craigieburn-willmott-golf-club"},
+{name:"Cranbourne Golf Club",suburb:"Victoria",region:"Victoria",slug:"cranbourne-golf-club"},
+{name:"Croydon Golf Club",suburb:"Victoria",region:"Victoria",slug:"croydon-golf-club"},
+{name:"Curlewis Golf Club",suburb:"Victoria",region:"Victoria",slug:"curlewis-golf-club"},
+{name:"Dartmoor Golf Club",suburb:"Victoria",region:"Victoria",slug:"dartmoor-golf-club"},
+{name:"Devilbend Golf Club",suburb:"Victoria",region:"Victoria",slug:"devilbend-golf-club"},
+{name:"Dimboola Golf Club",suburb:"Victoria",region:"Victoria",slug:"dimboola-golf-club"},
+{name:"Donald Golf Club",suburb:"Victoria",region:"Victoria",slug:"donald-golf-club"},
+{name:"Dorset Golf Club",suburb:"Victoria",region:"Victoria",slug:"dorset-golf-club"},
+{name:"Drouin Country Golf Club",suburb:"Victoria",region:"Victoria",slug:"drouin-country-golf-club"},
+{name:"Dunolly Golf Club",suburb:"Victoria",region:"Victoria",slug:"dunolly-golf-club"},
+{name:"Eagle Ridge Golf Course",suburb:"Victoria",region:"Victoria",slug:"eagle-ridge-golf-course"},
+{name:"East Framlingham Golf Club",suburb:"Victoria",region:"Victoria",slug:"east-framlingham-golf-club"},
+{name:"East Geelong Golf Club",suburb:"Victoria",region:"Victoria",slug:"east-geelong-golf-club"},
+{name:"Eastern Golf Club",suburb:"Victoria",region:"Victoria",slug:"eastern-golf-club"},
+{name:"Eastern Sward Golf Club",suburb:"Victoria",region:"Victoria",slug:"eastern-sward-golf-club"},
+{name:"Eastwood Golf Club",suburb:"Victoria",region:"Victoria",slug:"eastwood-golf-club"},
+{name:"Edenhope Golf Club",suburb:"Victoria",region:"Victoria",slug:"edenhope-golf-club"},
+{name:"Elmore Golf Club",suburb:"Victoria",region:"Victoria",slug:"elmore-golf-club"},
+{name:"Eynesbury Golf Club",suburb:"Victoria",region:"Victoria",slug:"eynesbury-golf-club"},
+{name:"Fairways Resort",suburb:"Victoria",region:"Victoria",slug:"fairways-resort"},
+{name:"Flinders Golf Club",suburb:"Victoria",region:"Victoria",slug:"flinders-golf-club"},
+{name:"Foster Golf Club",suburb:"Victoria",region:"Victoria",slug:"foster-golf-club"},
+{name:"Freeway Golf Course",suburb:"Victoria",region:"Victoria",slug:"freeway-golf-course"},
+{name:"Gardiners Run Golf Course",suburb:"Victoria",region:"Victoria",slug:"gardiners-run-golf-course"},
+{name:"Garfield Golf Club",suburb:"Victoria",region:"Victoria",slug:"garfield-golf-club"},
+{name:"Geelong Golf Club",suburb:"Victoria",region:"Victoria",slug:"geelong-golf-club"},
+{name:"Gisborne Golf Club",suburb:"Victoria",region:"Victoria",slug:"gisborne-golf-club"},
+{name:"Goonawarra Golf Club",suburb:"Sunbury",region:"Melbourne",slug:"goonawarra"},
+{name:"Grampians Golf Club",suburb:"Victoria",region:"Victoria",slug:"grampians-golf-club"},
+{name:"Green Acres Golf Club",suburb:"Victoria",region:"Victoria",slug:"green-acres-golf-club"},
+{name:"Growling Frog Golf Course",suburb:"Victoria",region:"Victoria",slug:"growling-frog-golf-course"},
+{name:"Hamilton Golf Club",suburb:"Victoria",region:"Victoria",slug:"hamilton-golf-club"},
+{name:"Heathcote Golf Club",suburb:"Victoria",region:"Victoria",slug:"heathcote-golf-club"},
+{name:"Heidelberg Golf Club",suburb:"Victoria",region:"Victoria",slug:"heidelberg-golf-club"},
+{name:"Hepburn Golf Course",suburb:"Victoria",region:"Victoria",slug:"hepburn-golf-course"},
+{name:"Heritage Golf & Country Club",suburb:"Victoria",region:"Victoria",slug:"heritage-golf-country-club"},
+{name:"Heywood Golf Club",suburb:"Victoria",region:"Victoria",slug:"heywood-golf-club"},
+{name:"Hidden Valley Golf & Country Club",suburb:"Victoria",region:"Victoria",slug:"hidden-valley-golf-country-club"},
+{name:"Hill Top Golf & Country Club",suburb:"Victoria",region:"Victoria",slug:"hill-top-golf-country-club"},
+{name:"Hopetoun Golf Club",suburb:"Victoria",region:"Victoria",slug:"hopetoun-golf-club"},
+{name:"Horsham Golf Club",suburb:"Victoria",region:"Victoria",slug:"horsham-golf-club"},
+{name:"Huntingdale Golf Club",suburb:"Huntingdale",region:"Melbourne",slug:"huntingdale"},
+{name:"Inglewood Golf Club",suburb:"Victoria",region:"Victoria",slug:"inglewood-golf-club"},
+{name:"Ivanhoe Golf Club",suburb:"Victoria",region:"Victoria",slug:"ivanhoe-golf-club"},
+{name:"Jeparit Golf Club",suburb:"Victoria",region:"Victoria",slug:"jeparit-golf-club"},
+{name:"Keilor Public Golf Course",suburb:"Victoria",region:"Victoria",slug:"keilor-public-golf-course"},
+{name:"Kew Golf Club",suburb:"Victoria",region:"Victoria",slug:"kew-golf-club"},
+{name:"Keysborough Golf Club",suburb:"Victoria",region:"Victoria",slug:"keysborough-golf-club"},
+{name:"Kialla Country Club",suburb:"Victoria",region:"Victoria",slug:"kialla-country-club"},
+{name:"Kilmore Golf Club",suburb:"Victoria",region:"Victoria",slug:"kilmore-golf-club"},
+{name:"Kings Cove Golf Club",suburb:"Victoria",region:"Victoria",slug:"kings-cove-golf-club"},
+{name:"Kingston Heath Golf Club",suburb:"Victoria",region:"Victoria",slug:"kingston-heath-golf-club"},
+{name:"Kooringal Golf Club",suburb:"Victoria",region:"Victoria",slug:"kooringal-golf-club"},
+{name:"Korumburra Golf Club",suburb:"Victoria",region:"Victoria",slug:"korumburra-golf-club"},
+{name:"Kyabram Golf Club",suburb:"Victoria",region:"Victoria",slug:"kyabram-golf-club"},
+{name:"Kyneton Golf Club",suburb:"Victoria",region:"Victoria",slug:"kyneton-golf-club"},
+{name:"Lake Bolac Golf Club",suburb:"Victoria",region:"Victoria",slug:"lake-bolac-golf-club"},
+{name:"Lakes Entrance Golf Club",suburb:"Victoria",region:"Victoria",slug:"lakes-entrance-golf-club"},
+{name:"Lang Lang Golf Club",suburb:"Victoria",region:"Victoria",slug:"lang-lang-golf-club"},
+{name:"Latrobe Golf Club",suburb:"Victoria",region:"Victoria",slug:"latrobe-golf-club"},
+{name:"Leongatha Golf Club",suburb:"Victoria",region:"Victoria",slug:"leongatha-golf-club"},
+{name:"Long Island Country Club",suburb:"Victoria",region:"Victoria",slug:"long-island-country-club"},
+{name:"Lonsdale Links",suburb:"Victoria",region:"Victoria",slug:"lonsdale-links"},
+{name:"Maldon Golf Club",suburb:"Victoria",region:"Victoria",slug:"maldon-golf-club"},
+{name:"Manangatang Golf Club",suburb:"Victoria",region:"Victoria",slug:"manangatang-golf-club"},
+{name:"Mandalay Golf Course",suburb:"Victoria",region:"Victoria",slug:"mandalay-golf-course"},
+{name:"Mansfield Golf Club",suburb:"Victoria",region:"Victoria",slug:"mansfield-golf-club"},
+{name:"Maryborough Golf Club",suburb:"Victoria",region:"Victoria",slug:"maryborough-golf-club"},
+{name:"Medway Golf Club",suburb:"Victoria",region:"Victoria",slug:"medway-golf-club"},
+{name:"Melbourne Airport Golf Club",suburb:"Victoria",region:"Victoria",slug:"melbourne-airport-golf-club"},
+{name:"Melton Valley Golf Club",suburb:"Victoria",region:"Victoria",slug:"melton-valley-golf-club"},
+{name:"Meredith Golf Club",suburb:"Victoria",region:"Victoria",slug:"meredith-golf-club"},
+{name:"Metropolitan Golf Club",suburb:"Oakleigh South",region:"Melbourne",slug:"metropolitan"},
+{name:"Midlands Golf Club",suburb:"Victoria",region:"Victoria",slug:"midlands-golf-club"},
+{name:"Mildura Golf Club",suburb:"Victoria",region:"Victoria",slug:"mildura-golf-club"},
+{name:"Minyip Golf Club",suburb:"Victoria",region:"Victoria",slug:"minyip-golf-club"},
+{name:"Moonah Links",suburb:"Victoria",region:"Victoria",slug:"moonah-links"},
+{name:"Mooroopna Golf Club",suburb:"Victoria",region:"Victoria",slug:"mooroopna-golf-club"},
+{name:"Mornington Golf Club",suburb:"Victoria",region:"Victoria",slug:"mornington-golf-club"},
+{name:"Mount Alexander Golf Club",suburb:"Victoria",region:"Victoria",slug:"mount-alexander-golf-club"},
+{name:"Mount Macedon Golf Club",suburb:"Victoria",region:"Victoria",slug:"mount-macedon-golf-club"},
+{name:"Mount Xavier Golf Club",suburb:"Victoria",region:"Victoria",slug:"mount-xavier-golf-club"},
+{name:"Mt Derrimut Golf & Community Club",suburb:"Victoria",region:"Victoria",slug:"mt-derrimut-golf-community-club"},
+{name:"Murtoa Golf Club",suburb:"Victoria",region:"Victoria",slug:"murtoa-golf-club"},
+{name:"Myrtleford Golf Club",suburb:"Victoria",region:"Victoria",slug:"myrtleford-golf-club"},
+{name:"Nagambie Golf Club",suburb:"Victoria",region:"Victoria",slug:"nagambie-golf-club"},
+{name:"Neangar Park Golf Club",suburb:"Victoria",region:"Victoria",slug:"neangar-park-golf-club"},
+{name:"Nhill Golf Club",suburb:"Victoria",region:"Victoria",slug:"nhill-golf-club"},
+{name:"Northern Golf Club",suburb:"Victoria",region:"Victoria",slug:"northern-golf-club"},
+{name:"Numurkah Golf & Bowls Club",suburb:"Victoria",region:"Victoria",slug:"numurkah-golf-bowls-club"},
+{name:"Oakleigh Public Golf Course",suburb:"Victoria",region:"Victoria",slug:"oakleigh-public-golf-course"},
+{name:"Olinda Golf Club",suburb:"Victoria",region:"Victoria",slug:"olinda-golf-club"},
+{name:"Ouyen Golf Club",suburb:"Victoria",region:"Victoria",slug:"ouyen-golf-club"},
+{name:"Patterson River Golf Club",suburb:"Victoria",region:"Victoria",slug:"patterson-river-golf-club"},
+{name:"Peninsula Kingswood Country Golf Club",suburb:"Victoria",region:"Victoria",slug:"peninsula-kingswood-country-golf-club"},
+{name:"Phillip Island Golf Club",suburb:"Victoria",region:"Victoria",slug:"phillip-island-golf-club"},
+{name:"Port Fairy Golf Club",suburb:"Victoria",region:"Victoria",slug:"port-fairy-golf-club"},
+{name:"Portarlington Golf Club",suburb:"Victoria",region:"Victoria",slug:"portarlington-golf-club"},
+{name:"Portland Golf Club",suburb:"Victoria",region:"Victoria",slug:"portland-golf-club"},
+{name:"Portsea Golf Club",suburb:"Victoria",region:"Victoria",slug:"portsea-golf-club"},
+{name:"Quarry Hill Golf Club",suburb:"Victoria",region:"Victoria",slug:"quarry-hill-golf-club"},
+{name:"Queenscliff Golf Club",suburb:"Victoria",region:"Victoria",slug:"queenscliff-golf-club"},
+{name:"RACV Cape Schanck Golf Course",suburb:"Victoria",region:"Victoria",slug:"racv-cape-schanck-golf-course"},
+{name:"RACV Healesville Country Club",suburb:"Victoria",region:"Victoria",slug:"racv-healesville-country-club"},
+{name:"RACV Torquay Golf Resort",suburb:"Victoria",region:"Victoria",slug:"racv-torquay-golf-resort"},
+{name:"Raywood Golf Club",suburb:"Victoria",region:"Victoria",slug:"raywood-golf-club"},
+{name:"Red Cliffs Golf Club",suburb:"Victoria",region:"Victoria",slug:"red-cliffs-golf-club"},
+{name:"Red Rocks Golf Club",suburb:"Victoria",region:"Victoria",slug:"red-rocks-golf-club"},
+{name:"Ringwood Golf Club",suburb:"Victoria",region:"Victoria",slug:"ringwood-golf-club"},
+{name:"Riversdale Golf Club",suburb:"Victoria",region:"Victoria",slug:"riversdale-golf-club"},
+{name:"Riverside Golf Club",suburb:"Victoria",region:"Victoria",slug:"riverside-golf-club"},
+{name:"Rochester Golf Club",suburb:"Victoria",region:"Victoria",slug:"rochester-golf-club"},
+{name:"Rosanna Golf Club",suburb:"Victoria",region:"Victoria",slug:"rosanna-golf-club"},
+{name:"Rosebud Country Club",suburb:"Victoria",region:"Victoria",slug:"rosebud-country-club"},
+{name:"Royal Melbourne Golf Club",suburb:"Victoria",region:"Victoria",slug:"royal-melbourne-golf-club"},
+{name:"Royal Park Golf Course",suburb:"Victoria",region:"Victoria",slug:"royal-park-golf-course"},
+{name:"Sale Golf Club",suburb:"Victoria",region:"Victoria",slug:"sale-golf-club"},
+{name:"Sanctuary Lakes Golf Club",suburb:"Victoria",region:"Victoria",slug:"sanctuary-lakes-golf-club"},
+{name:"Sandhurst Golf Club",suburb:"Victoria",region:"Victoria",slug:"sandhurst-golf-club"},
+{name:"Sandringham Golf Links",suburb:"Victoria",region:"Victoria",slug:"sandringham-golf-links"},
+{name:"Sandy Golf Links",suburb:"Victoria",region:"Victoria",slug:"sandy-golf-links"},
+{name:"Sea Lake Golf Club",suburb:"Victoria",region:"Victoria",slug:"sea-lake-golf-club"},
+{name:"Settlers Run Golf & Country Club",suburb:"Victoria",region:"Victoria",slug:"settlers-run-golf-country-club"},
+{name:"Seymour Golf Club",suburb:"Victoria",region:"Victoria",slug:"seymour-golf-club"},
+{name:"Shepparton Golf Club",suburb:"Victoria",region:"Victoria",slug:"shepparton-golf-club"},
+{name:"Skipton Golf Club",suburb:"Victoria",region:"Victoria",slug:"skipton-golf-club"},
+{name:"Sorrento Golf Club",suburb:"Victoria",region:"Victoria",slug:"sorrento-golf-club"},
+{name:"Southern Golf Club",suburb:"Victoria",region:"Victoria",slug:"southern-golf-club"},
+{name:"Spring Valley Golf Club",suburb:"Victoria",region:"Victoria",slug:"spring-valley-golf-club"},
+{name:"St Arnaud Golf Club",suburb:"Victoria",region:"Victoria",slug:"st-arnaud-golf-club"},
+{name:"Stawell Golf Club",suburb:"Victoria",region:"Victoria",slug:"stawell-golf-club"},
+{name:"Sunshine Golf Club",suburb:"Victoria",region:"Victoria",slug:"sunshine-golf-club"},
+{name:"Terang Golf Club",suburb:"Victoria",region:"Victoria",slug:"terang-golf-club"},
+{name:"The Dunes Golf Links",suburb:"Victoria",region:"Victoria",slug:"the-dunes-golf-links"},
+{name:"The National Golf Club",suburb:"Victoria",region:"Victoria",slug:"the-national-golf-club"},
+{name:"The Sands Torquay",suburb:"Victoria",region:"Victoria",slug:"the-sands-torquay"},
+{name:"Timboon Golf Club",suburb:"Victoria",region:"Victoria",slug:"timboon-golf-club"},
+{name:"Toolondo Golf Club",suburb:"Victoria",region:"Victoria",slug:"toolondo-golf-club"},
+{name:"Torquay Golf Club",suburb:"Victoria",region:"Victoria",slug:"torquay-golf-club"},
+{name:"Traralgon Golf Club",suburb:"Victoria",region:"Victoria",slug:"traralgon-golf-club"},
+{name:"Trentham Golf Club",suburb:"Victoria",region:"Victoria",slug:"trentham-golf-club"},
+{name:"Valley View Golf & Country Club",suburb:"Victoria",region:"Victoria",slug:"valley-view-golf-country-club"},
+{name:"Victoria Golf Club",suburb:"Victoria",region:"Victoria",slug:"victoria-golf-club"},
+{name:"Warracknabeal Golf Club",suburb:"Victoria",region:"Victoria",slug:"warracknabeal-golf-club"},
+{name:"Warragul Golf Club",suburb:"Victoria",region:"Victoria",slug:"warragul-golf-club"},
+{name:"Warrnambool Golf Club",suburb:"Victoria",region:"Victoria",slug:"warrnambool-golf-club"},
+{name:"Waterford Valley Golf Course",suburb:"Victoria",region:"Victoria",slug:"waterford-valley-golf-course"},
+{name:"Wattle Park Golf Club",suburb:"Burwood",region:"Melbourne",slug:"wattle-park"},
+{name:"Waverley Golf Club",suburb:"Victoria",region:"Victoria",slug:"waverley-golf-club"},
+{name:"Werribee Park Golf Club",suburb:"Victoria",region:"Victoria",slug:"werribee-park-golf-club"},
+{name:"Westgate Golf Course",suburb:"Victoria",region:"Victoria",slug:"westgate-golf-course"},
+{name:"Whittlesea Golf Club",suburb:"Victoria",region:"Victoria",slug:"whittlesea-golf-club"},
+{name:"Wodonga Golf Club",suburb:"Victoria",region:"Victoria",slug:"wodonga-golf-club"},
+{name:"Woodend Golf Club",suburb:"Victoria",region:"Victoria",slug:"woodend-golf-club"},
+{name:"Woodlands Golf Club",suburb:"Victoria",region:"Victoria",slug:"woodlands-golf-club"},
+{name:"Woorayl Golf Club",suburb:"Victoria",region:"Victoria",slug:"woorayl-golf-club"},
+{name:"Wycheproof Golf Club",suburb:"Victoria",region:"Victoria",slug:"wycheproof-golf-club"},
+{name:"Yackandandah Golf Club",suburb:"Victoria",region:"Victoria",slug:"yackandandah-golf-club"},
+{name:"Yarra Bend Golf Course",suburb:"Victoria",region:"Victoria",slug:"yarra-bend-golf-course"},
+{name:"Yarra Yarra Golf Club",suburb:"Bentleigh East",region:"Melbourne",slug:"yarra-yarra"},
+{name:"Yering Meadows Golf Club",suburb:"Yering",region:"Melbourne",slug:"yering-meadows"}
+];
+const $=id=>document.getElementById(id);
+const tabs={golf:$('golfTab'),admin:$('adminTab'),about:$('aboutTab'),support:$('supportTab')};
+function show(view){$('adminView').classList.toggle('hidden',view!=='admin');$('golfView').classList.toggle('hidden',view!=='golf');$('clubView').classList.toggle('hidden',view!=='club');$('aboutView').classList.toggle('hidden',view!=='about');$('supportView').classList.toggle('hidden',view!=='support');Object.entries(tabs).forEach(([key,el])=>{el.classList.toggle('active',view===key);el.setAttribute('aria-selected',view===key?'true':'false');});}
+function renderClubs(){const old=document.getElementById('clubList');if(old)old.remove();}
+async function openClub(slug,pending){const c=clubs.find(x=>x.slug===slug)||{name:slug,suburb:'Victoria',region:'Victoria',slug};$('clubTitle').textContent=c.name;$('clubSub').textContent=c.suburb+' · '+c.region+' · Club booking page';$('pendingNotice').classList.toggle('hidden',!pending);$('memberLink').value=location.origin+location.pathname+'?club='+encodeURIComponent(c.slug);$('bookingArea').classList.toggle('hidden',pending);show('club');history.replaceState({},'', '?club='+encodeURIComponent(c.slug)+(pending?'&application=pending':''));if(!pending&&window.loadClubBookings)await window.loadClubBookings(c.slug);}
+$('golfTab').onclick=()=>{show('golf');history.replaceState({},'',location.pathname);};$('adminTab').onclick=()=>{show('admin');history.replaceState({},'',location.pathname);};$('aboutTab').onclick=()=>{show('about');history.replaceState({},'',location.pathname);};$('supportTab').onclick=()=>{show('support');history.replaceState({},'',location.pathname);};$('footerAbout').onclick=e=>{e.preventDefault();show('about');window.scrollTo({top:0,behavior:'smooth'});};$('footerSupport').onclick=e=>{e.preventDefault();show('support');window.scrollTo({top:0,behavior:'smooth'});};$('backBtn').onclick=()=>{show('golf');history.replaceState({},'',location.pathname);};
+$('contactTab').onclick=()=>{$('helpPanel').classList.add('hidden');$('contactPanel').classList.remove('hidden');$('helpTab').classList.remove('active');$('contactTab').classList.add('active');$('helpTab').setAttribute('aria-selected','false');$('contactTab').setAttribute('aria-selected','true');};$('helpTab').onclick=()=>{$('contactPanel').classList.add('hidden');$('helpPanel').classList.remove('hidden');$('contactTab').classList.remove('active');$('helpTab').classList.add('active');$('contactTab').setAttribute('aria-selected','false');$('helpTab').setAttribute('aria-selected','true');};$('contactForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button[type=submit]'),status=$('contactStatus');btn.disabled=true;btn.textContent='Sending…';status.textContent='';try{if(!window.submitSupportMessage)throw new Error('Support service is still loading. Please try again.');await window.submitSupportMessage({name:$('contactName').value.trim(),email:$('contactEmail').value.trim(),subject:$('contactSubject').value.trim(),message:$('contactMessage').value.trim()});form.reset();status.textContent='Your message has been sent successfully. Thank you — we will get back to you.';status.className='pill';}catch(err){status.textContent='We could not send your message. Please try again later.';status.className='hint';}finally{btn.disabled=false;btn.textContent='Send message to site admin';}};$('clubSelect').innerHTML='<option value="">Choose a golf club…</option>'+clubs.map(c=>'<option value="'+c.slug+'">'+c.name+'</option>').join('');
+$('clubDirectoryCount').textContent=clubs.length+' Victorian golf clubs and courses listed. Directory is being expanded and verified.';
+$('clubSelect').addEventListener('change',e=>{if(e.target.value)openClub(e.target.value,false);});$('footerGolf').onclick=e=>{e.preventDefault();show('golf');window.scrollTo({top:0,behavior:'smooth'});};$('footerAdmin').onclick=e=>{e.preventDefault();show('admin');window.scrollTo({top:0,behavior:'smooth'});};
+$('applicationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const submit=form.querySelector('button[type="submit"]');let status=form.querySelector('#applicationSubmitStatus');if(!status){status=document.createElement('p');status.id='applicationSubmitStatus';status.className='hint';status.setAttribute('role','status');status.setAttribute('aria-live','polite');submit.parentElement.appendChild(status);}if(!form.reportValidity())return;submit.disabled=true;submit.textContent='Submitting…';status.textContent='Sending your application securely…';status.style.color='';try{if(typeof window.saveClubApplication!=='function')throw new Error('The application service is still loading. Please wait a moment and try again.');const clubName=$('clubName').value.trim();if(!clubName)throw new Error('Please select your golf club.');const c=await window.saveClubApplication({clubName,role:$('role').value,name:$('applicant').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),website:$('website').value.trim(),details:$('details').value.trim(),proofFile:$('proof').files[0]||null});if(!c)throw new Error('The application could not be saved. Please try again.');status.textContent='Application submitted. Opening your pending-review page…';openClub(c.slug,true);}catch(err){status.textContent=err.message||'Unable to submit application. Please try again.';status.style.color='#b42318';}finally{submit.disabled=false;submit.textContent='Submit admin application';}});
+$('clubName').innerHTML='<option value="">Select your golf club…</option>'+clubs.map(c=>'<option value="'+c.name+'">'+c.name+'</option>').join('');renderClubs();
+const params=new URLSearchParams(location.search);if(params.has('club'))openClub(params.get('club'),params.get('application')==='pending');else show('golf');
+</script>
+<!-- AdSense: after your site is approved, insert Google's official AdSense script in <head> using your own ca-pub publisher ID. Replace the two labelled ad placeholders with approved responsive ad units. Do not publish a placeholder publisher ID. -->
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const supabase = createClient('https://yxzxrtdfzlmkwbngzqgw.supabase.co','sb_publishable_XayGjO05U_bbHm8cqp7IDA_v7oHWQnC');
+window.submitSupportMessage = async ({name,email,subject,message}) => { const {error}=await supabase.from('support_messages').insert({sender_name:name,sender_email:email,subject,message}); if(error) throw error; };
+window.loadClubBookings = async (slug) => {
+ const box=document.getElementById('teeSheetList');box.innerHTML='<div class="empty">Loading tee sheets…</div>';
+ const {data:club,error:clubErr}=await supabase.from('clubs').select('id,name,slug,member_token').eq('slug',slug).eq('status','active').maybeSingle();
+ if(clubErr||!club){box.innerHTML='<div class="notice">This club is listed in the Victorian directory but has not joined the temporary booking service yet. Ask your club administrator to apply through the Admin tab so we can activate its booking page.</div>';return;}
+ const {data:sheets,error}=await supabase.from('tee_sheets').select('id,title,play_date,course_name,booking_type,start_time,end_time,interval_minutes,status').eq('club_id',club.id).eq('status','published').gte('play_date',new Date().toISOString().slice(0,10)).order('play_date').order('start_time');
+ if(error){box.innerHTML='<div class="notice">Unable to load bookings: '+esc(error.message)+'</div>';return;}
+ if(!sheets?.length){box.innerHTML='<div class="empty">No tee sheets have been published yet. Please check back with the club.</div>';return;}
+ const ids=sheets.map(s=>s.id);
+ const {data:times,error:timeError}=await supabase.from('tee_times').select('id,tee_sheet_id,tee_time,capacity,spots_remaining').in('tee_sheet_id',ids).gt('spots_remaining',0).order('tee_time');
+ if(timeError){box.innerHTML='<div class="notice">Unable to load tee times: '+esc(timeError.message)+'</div>';return;}
+ box.innerHTML=sheets.map(s=>{const rows=(times||[]).filter(t=>t.tee_sheet_id===s.id);return '<article class="clubcard" style="display:block;margin-bottom:14px"><div><h3>'+esc(s.title)+'</h3><p>'+new Date(s.play_date+'T00:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+esc(s.course_name||club.name)+' · '+esc(s.booking_type)+'</p></div><div class="grid" style="margin-top:12px">'+(rows.length?rows.map(t=>'<div class="clubcard"><div><strong>'+esc(t.tee_time.slice(0,5))+'</strong><p>'+t.spots_remaining+' places remaining</p></div><button class="btn" data-book="'+t.id+'" data-club="'+club.id+'">Book</button></div>').join(''):'<div class="muted small">No places currently available.</div>')+'</div></article>';}).join('');
+ box.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>showBookingDialog(b.dataset.book,b.dataset.club));
+};
+function showBookingDialog(teeTimeId,clubId){
+ const name=prompt('Golfer full name:');if(!name?.trim())return;
+ const email=prompt('Email address:');if(!email?.trim())return;
+ const phone=prompt('Phone number (optional):')||'';
+ const playersRaw=prompt('Number of players (1–4):','1');if(playersRaw===null)return;
+ const players=Number(playersRaw);if(!Number.isInteger(players)||players<1||players>4){alert('Enter between 1 and 4 players.');return;}
+ const notes=prompt('Booking notes (optional):')||'';
+ (async()=>{const b=document.querySelector('[data-book="'+teeTimeId+'"]');if(b)b.disabled=true;const {data,error}=await supabase.rpc('reserve_tee_time',{p_tee_time_id:teeTimeId,p_golfer_name:name.trim(),p_golfer_email:email.trim(),p_golfer_phone:phone.trim()||null,p_players:players,p_notes:notes.trim()||null});if(error){alert('Booking failed: '+error.message);if(b)b.disabled=false;return;}alert('Booking request submitted. Please check with the club for confirmation.');const slug=new URLSearchParams(location.search).get('club');if(slug)await window.loadClubBookings(slug);})().catch(e=>alert(e.message||'Booking failed.'));
+}
+window.saveClubApplication = async ({clubName,role,name,email,phone,website,details,proofFile}) => {
+  if(!proofFile) throw new Error('Please attach proof of club affiliation.');
+  if(proofFile.size>5*1024*1024) throw new Error('Proof file must be 5 MB or smaller.');
+  if(!['application/pdf','image/jpeg','image/png'].includes(proofFile.type)) throw new Error('Upload a PDF, JPG or PNG file.');
+  const safeName=proofFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const proofPath='applications/'+crypto.randomUUID()+'-'+safeName;
+  const {error:uploadError}=await supabase.storage.from('club-application-proof').upload(proofPath,proofFile,{upsert:false,contentType:proofFile.type});
+  if(uploadError) throw new Error('Secure proof upload failed: '+uploadError.message);
+  const { data: club } = await supabase.from('clubs').select('id,slug,name').eq('name',clubName).eq('status','active').maybeSingle();
+  const payload = {club_id:club?.id ?? null,requested_club_name:club?.name ?? clubName,applicant_name:name,applicant_email:email,applicant_phone:phone,applicant_role:role,club_website:website||null,additional_information:details||null,proof_storage_path:proofPath};
+  const { error } = await supabase.from('club_admin_applications').insert(payload);
+  if(error) throw new Error('Application submission failed: '+error.message);
+  const slug=club?.slug ?? clubName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return {slug};
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function sendVgcbEmail(to,subject,message){const {data,error}=await supabase.functions.invoke('send-vgcb-email',{body:{to,subject,message}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
+async function loadApplications(){
+ const queue=document.getElementById('applicationQueue');queue.innerHTML='<div class="empty">Loading applications…</div>';
+ const {data,error}=await supabase.from('club_admin_applications').select('id,requested_club_name,applicant_name,applicant_email,applicant_phone,applicant_role,club_website,additional_information,status,created_at,proof_storage_path').order('created_at',{ascending:false});
+ if(error){queue.innerHTML='<div class="notice">Could not load applications: '+esc(error.message)+'</div>';return;}
+ const pending=(data||[]).filter(a=>a.status==='pending');
+ document.getElementById('pendingCount').textContent=pending.length+' pending';
+ if(!data?.length){queue.innerHTML='<div class="empty">No applications have been submitted yet.</div>';return;}
+ queue.innerHTML=data.map(a=>'<article class="clubcard" style="display:block;margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>'+esc(a.requested_club_name)+'</h3><p>'+esc(a.applicant_name)+' · '+esc(a.applicant_role)+'</p><p>'+esc(a.applicant_email)+' · '+esc(a.applicant_phone)+'</p><p>Submitted '+new Date(a.created_at).toLocaleString()+'</p></div><span class="pill">'+esc(a.status.toUpperCase())+'</span></div>'+(a.proof_storage_path?'<p><button class="btn light" data-proof="'+esc(a.proof_storage_path)+'">View private proof of affiliation</button></p>':'')+(a.club_website?'<p><a href="'+esc(a.club_website)+'" target="_blank" rel="noopener">Club website</a></p>':'')+(a.additional_information?'<p class="small">'+esc(a.additional_information)+'</p>':'')+(a.status==='pending'?'<div class="actions"><button class="btn" data-approve="'+a.id+'" data-email="'+esc(a.applicant_email)+'" data-name="'+esc(a.applicant_name)+'" data-club="'+esc(a.requested_club_name)+'">Approve application</button><button class="btn light" data-reject="'+a.id+'">Reject</button></div>':'')+'</article>').join('');
+ queue.querySelectorAll('[data-proof]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {data,error}=await supabase.storage.from('club-application-proof').createSignedUrl(b.dataset.proof,300);if(error){alert('Could not open private proof: '+error.message);b.disabled=false;return;}window.open(data.signedUrl,'_blank','noopener');b.disabled=false;});
+ queue.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{if(!confirm('Approve this club administrator application?'))return;b.disabled=true;const {data,error}=await supabase.rpc('approve_club_application',{p_application_id:b.dataset.approve});if(error){alert('Approval failed: '+error.message);b.disabled=false;return;}const result=Array.isArray(data)?data[0]:data;alert('Application approved for '+(result?.club_name||b.dataset.club)+'. '+(result?.admin_account_ready?'Club admin account assigned.':'Applicant must create/sign in to an account with their application email before admin access can be assigned.'));try{await sendVgcbEmail(b.dataset.email,'Your VGCB club administrator application', 'Hello '+b.dataset.name+',\n\nYour application for '+b.dataset.club+' has been approved. Please sign in to the VGCB Club administrator dashboard using this email address.\n\nVictorian Golf Club Bookings');}catch(mailErr){alert('Approval saved, but the email could not be sent: '+mailErr.message);}await loadApplications();});
+ queue.querySelectorAll('[data-reject]').forEach(b=>b.onclick=async()=>{const note=prompt('Optional reason for rejection:','');if(note===null)return;b.disabled=true;const {error}=await supabase.from('club_admin_applications').update({status:'rejected',review_notes:note,reviewed_at:new Date().toISOString(),reviewed_by:(await supabase.auth.getUser()).data.user?.id}).eq('id',b.dataset.reject).eq('status','pending');if(error){alert('Rejection failed: '+error.message);b.disabled=false;return;}await loadApplications();});
+}
+async function loadSupportMessages(){
+ const box=document.getElementById('supportInbox');if(!box)return;box.innerHTML='<div class="empty">Loading messages…</div>';
+ const {data,error}=await supabase.from('support_messages').select('id,sender_name,sender_email,subject,message,status,created_at').order('created_at',{ascending:false});
+ if(error){box.innerHTML='<div class="notice">Could not load support messages: '+esc(error.message)+'</div>';return;}
+ if(!data?.length){box.innerHTML='<div class="empty">No contact messages yet.</div>';return;}
+ box.innerHTML=data.map(m=>'<div style="border:1px solid var(--line);border-radius:13px;padding:15px;margin:0 0 12px;background:#fff"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>'+esc(m.subject)+'</strong><span class="pill">'+esc(m.status)+'</span></div><p class="small muted">'+esc(m.sender_name)+' · <a href="mailto:'+esc(m.sender_email)+'">'+esc(m.sender_email)+'</a> · '+new Date(m.created_at).toLocaleString('en-AU')+'</p><p style="white-space:pre-wrap">'+esc(m.message)+'</p><div class="actions"><button class="btn light" data-message-status="'+m.id+'" data-status="read">Mark read</button><button class="btn light" data-message-status="'+m.id+'" data-status="closed">Close</button><a class="btn" style="text-decoration:none" href="mailto:'+encodeURIComponent(m.sender_email)+'?subject='+encodeURIComponent('Re: '+m.subject)+'">Reply by email</a></div></div>').join('');
+ box.querySelectorAll('[data-message-status]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await supabase.from('support_messages').update({status:b.dataset.status}).eq('id',b.dataset.messageStatus);if(error){alert('Could not update message: '+error.message);b.disabled=false;return;}await loadSupportMessages();});
+}
+async function checkAdminSession(){
+ const {data:{user}}=await supabase.auth.getUser();
+ if(!user){document.getElementById('adminLogin').classList.remove('hidden');document.getElementById('adminWorkspace').classList.add('hidden');return;}
+ const {data,error}=await supabase.from('platform_admins').select('email').eq('user_id',user.id).maybeSingle();
+ if(error||!data){await supabase.auth.signOut();document.getElementById('adminLoginMessage').textContent='This account is not authorised as platform administrator.';return;}
+ document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminWorkspace').classList.remove('hidden');document.getElementById('adminWelcome').textContent='Signed in as '+user.email;await loadApplications();await loadSupportMessages();
+}
+document.getElementById('adminSignIn').onclick=async()=>{const email=document.getElementById('adminEmail').value.trim();const password=document.getElementById('adminPassword').value;const msg=document.getElementById('adminLoginMessage');msg.textContent='Signing in…';const {error}=await supabase.auth.signInWithPassword({email,password});if(error){msg.textContent=error.message;return;}msg.textContent='';await checkAdminSession();};
+document.getElementById('adminSignOut').onclick=async()=>{await supabase.auth.signOut();await checkAdminSession();};
+document.getElementById('refreshApplications').onclick=loadApplications;document.getElementById('refreshSupport').onclick=loadSupportMessages;
+supabase.auth.onAuthStateChange(()=>{setTimeout(checkAdminSession,0);});
+checkAdminSession();
+async function loadClubAdminDashboard(){
+ const status=document.getElementById('clubAdminLoginStatus');
+ const {data:{user}}=await supabase.auth.getUser();
+ if(!user){document.getElementById('clubAdminLogin').classList.remove('hidden');document.getElementById('clubAdminPanel').classList.add('hidden');return;}
+ const {data:assignments,error}=await supabase.from('club_admins').select('club_id,role,clubs(id,name,slug)').eq('user_id',user.id).eq('active',true);
+ if(error){status.textContent='Could not check club access: '+error.message;return;}
+ if(!assignments?.length){status.textContent='This account has no approved club administrator access. Use the email address on your approved application.';document.getElementById('clubAdminLogin').classList.remove('hidden');document.getElementById('clubAdminPanel').classList.add('hidden');return;}
+ document.getElementById('clubAdminLogin').classList.add('hidden');document.getElementById('clubAdminPanel').classList.remove('hidden');document.getElementById('clubAdminIdentity').textContent='Signed in: '+user.email;
+ const sel=document.getElementById('managedClubSelect');sel.innerHTML=assignments.map(a=>'<option value="'+a.club_id+'">'+esc(a.clubs?.name||'Your club')+'</option>').join('');
+ await loadClubSheets();await loadClubBookingsAdmin();
+}
+async function loadClubSheets(){
+ const clubId=document.getElementById('managedClubSelect').value,box=document.getElementById('clubSheetList');if(!clubId)return;
+ const {data,error}=await supabase.from('tee_sheets').select('id,title,play_date,booking_type,start_time,end_time,interval_minutes,spots_per_time,status').eq('club_id',clubId).order('play_date',{ascending:false});
+ if(error){box.innerHTML='<div class="notice">Unable to load tee sheets: '+esc(error.message)+'</div>';return;}
+ if(!data?.length){box.innerHTML='<div class="empty">No tee sheets created yet.</div>';return;}
+ box.innerHTML=data.map(s=>'<article class="clubcard" style="display:block;margin-bottom:12px"><strong>'+esc(s.title)+'</strong><p>'+esc(s.play_date)+' · '+esc(s.booking_type)+' · '+esc(s.start_time)+'–'+esc(s.end_time)+' · '+s.spots_per_time+' players · '+esc(s.status)+'</p><div class="actions">'+(s.status==='draft'?'<button class="btn" data-publish="'+s.id+'">Publish</button>':s.status==='published'?'<button class="btn light" data-unpublish="'+s.id+'">Unpublish</button><button class="btn light" data-close-sheet="'+s.id+'">Close sheet</button>':'<span class="pill">Closed</span>')+'<button class="btn light" data-sheetbookings="'+s.id+'">View bookings</button></div></article>').join('');
+ box.querySelectorAll('[data-publish]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.publish,'published'));
+ box.querySelectorAll('[data-unpublish]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.unpublish,'draft'));
+ box.querySelectorAll('[data-close-sheet]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.closeSheet,'closed'));
+ box.querySelectorAll('[data-sheetbookings]').forEach(b=>b.onclick=()=>loadClubBookingsAdmin(b.dataset.sheetbookings));
+}
+async function changeSheetStatus(id,status){
+ const {error}=await supabase.from('tee_sheets').update({status}).eq('id',id);if(error){alert('Could not update tee sheet: '+error.message);return;}await loadClubSheets();
+}
+async function loadClubBookingsAdmin(sheetId){
+ const clubId=document.getElementById('managedClubSelect').value,box=document.getElementById('clubBookingList');if(!clubId)return;
+ let q=supabase.from('bookings').select('id,tee_time_id,golfer_name,golfer_email,golfer_phone,players,notes,status,created_at,tee_times(tee_time,tee_sheet_id,tee_sheets(title,play_date))').eq('club_id',clubId).order('created_at',{ascending:false});
+ const {data,error}=await q;
+ if(error){box.innerHTML='<div class="notice">Unable to load bookings: '+esc(error.message)+'</div>';return;}
+ const rows=(data||[]).filter(b=>!sheetId||b.tee_times?.tee_sheet_id===sheetId);
+ if(!rows.length){box.innerHTML='<div class="empty">No bookings found.</div>';return;}
+ box.innerHTML=rows.map(b=>'<article class="clubcard" style="display:block;margin-bottom:10px"><strong>'+esc(b.golfer_name)+'</strong><p>'+esc(b.tee_times?.tee_sheets?.title||'Tee sheet')+' · '+esc(b.tee_times?.tee_sheets?.play_date||'')+' · '+esc(b.tee_times?.tee_time?.tee_time||'')+'</p><p>'+esc(b.golfer_email)+' · '+b.players+' player(s) · '+esc(b.status)+'</p>'+(b.notes?'<p>'+esc(b.notes)+'</p>':'')+'<div class="actions"><button class="btn light" data-bookstatus="'+b.id+'" data-status="confirmed">Confirm</button><button class="btn light" data-bookstatus="'+b.id+'" data-status="cancelled">Cancel</button></div></article>').join('');
+ box.querySelectorAll('[data-bookstatus]').forEach(b=>b.onclick=async()=>{const {error}=await supabase.from('bookings').update({status:b.dataset.status}).eq('id',b.dataset.bookstatus);if(error){alert('Could not update booking: '+error.message);return;}const selected=(await supabase.from('bookings').select('golfer_email,golfer_name').eq('id',b.dataset.bookstatus).maybeSingle()).data; if(selected){try{await sendVgcbEmail(selected.golfer_email,'Your golf booking status has changed','Hello '+selected.golfer_name+',\n\nYour booking status is now '+b.dataset.status+'. Please contact your golf club if you have any questions.\n\nVictorian Golf Club Bookings');}catch(mailErr){alert('Booking updated, but email could not be sent: '+mailErr.message);}}await loadClubBookingsAdmin(sheetId);});
+}
+document.getElementById('clubAdminSignIn').onclick=async()=>{const e=document.getElementById('clubAdminEmail').value.trim(),p=document.getElementById('clubAdminPassword').value,s=document.getElementById('clubAdminLoginStatus');s.textContent='Signing in…';const {error}=await supabase.auth.signInWithPassword({email:e,password:p});if(error){s.textContent=error.message;return;}s.textContent='';await loadClubAdminDashboard();};
+document.getElementById('clubAdminSignOut').onclick=async()=>{await supabase.auth.signOut();await loadClubAdminDashboard();};
+document.getElementById('managedClubSelect').onchange=()=>{loadClubSheets();loadClubBookingsAdmin();};
+document.getElementById('refreshClubSheets').onclick=loadClubSheets;document.getElementById('refreshClubBookings').onclick=()=>loadClubBookingsAdmin();
+document.getElementById('teeSheetForm').onsubmit=async e=>{
+ e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button[type=submit]'),msg=document.getElementById('teeSheetStatus'),clubId=document.getElementById('managedClubSelect').value;
+ const start=document.getElementById('sheetStart').value,end=document.getElementById('sheetEnd').value,interval=Number(document.getElementById('sheetInterval').value),capacity=Number(document.getElementById('sheetCapacity').value);
+ const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
+ if(mins(end)<mins(start)){msg.textContent='Last tee time must be after the first tee time.';return;}
+ const count=Math.floor((mins(end)-mins(start))/interval)+1;if(count>100){msg.textContent='Please use a shorter time range or a larger interval (maximum 100 tee times).';return;}
+ btn.disabled=true;msg.textContent='Creating draft…';
+ try{
+ const {data:sheet,error}=await supabase.from('tee_sheets').insert({club_id:clubId,title:document.getElementById('sheetTitle').value.trim(),play_date:document.getElementById('sheetDate').value,course_name:document.getElementById('sheetCourse').value.trim()||null,booking_type:document.getElementById('sheetType').value,start_time:start,end_time:end,interval_minutes:interval,spots_per_time:capacity,status:'draft',created_by:(await supabase.auth.getUser()).data.user.id}).select('id').single();
+ if(error)throw error;
+ const times=Array.from({length:count},(_,i)=>{const n=mins(start)+i*interval;return {tee_sheet_id:sheet.id,tee_time:String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+':00',capacity,spots_remaining:capacity};});
+ const {error:timeError}=await supabase.from('tee_times').insert(times);if(timeError){await supabase.from('tee_sheets').delete().eq('id',sheet.id);throw timeError;}
+ msg.textContent='Draft tee sheet created with '+count+' tee times.';form.reset();document.getElementById('sheetStart').value='07:00';document.getElementById('sheetEnd').value='11:00';await loadClubSheets();
+ }catch(err){msg.textContent='Could not create tee sheet: '+(err.message||'Unknown error');}finally{btn.disabled=false;}
+};
+loadClubAdminDashboard();
+// The classic page script can render a direct club URL before this module finishes loading.
+// Re-run the public tee-sheet load now that the Supabase client is ready.
+const initialClubParams=new URLSearchParams(location.search);
+if(initialClubParams.has('club')&&initialClubParams.get('application')!=='pending'){
+  window.loadClubBookings(initialClubParams.get('club'));
+}
+
+</script>
+\n</body></html>
