@@ -293,7 +293,7 @@ const supabase = createClient('https://yxzxrtdfzlmkwbngzqgw.supabase.co','sb_pub
 window.loadClubBookings = async (slug) => {
  const box=document.getElementById('teeSheetList');box.innerHTML='<div class="empty">Loading tee sheets…</div>';
  const {data:club,error:clubErr}=await supabase.from('clubs').select('id,name,slug,member_token').eq('slug',slug).eq('status','active').maybeSingle();
- if(clubErr||!club){box.innerHTML='<div class="notice">This club is not currently active on the booking platform.</div>';return;}
+ if(clubErr||!club){box.innerHTML='<div class="notice">This club is listed in the Victorian directory but has not joined the temporary booking service yet. Ask your club administrator to apply through the Admin tab so we can activate its booking page.</div>';return;}
  const {data:sheets,error}=await supabase.from('tee_sheets').select('id,title,play_date,course_name,booking_type,start_time,end_time,interval_minutes,status').eq('club_id',club.id).eq('status','published').gte('play_date',new Date().toISOString().slice(0,10)).order('play_date').order('start_time');
  if(error){box.innerHTML='<div class="notice">Unable to load bookings: '+esc(error.message)+'</div>';return;}
  if(!sheets?.length){box.innerHTML='<div class="empty">No tee sheets have been published yet. Please check back with the club.</div>';return;}
