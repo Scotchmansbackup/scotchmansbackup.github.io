@@ -17,7 +17,7 @@
 <div class="shell"><div class="ad" aria-label="Advertisement">Advertisement · Header AdSense placement</div>
 <main>
 <section class="hero"><div class="eyebrow">Victoria's golf competition directory</div><h1>Find your club.<br>Find your next round.</h1><p>Discover participating golf clubs and their booking pages, or apply to manage your club's presence on the platform.</p>
-<div class="switch" role="tablist" aria-label="Main sections"><button id="golfTab" role="tab" aria-selected="false">Golf</button><button id="adminTab" class="active" role="tab" aria-selected="true">Club admin</button></div></section>
+<div class="switch" role="tablist" aria-label="Main sections"><button id="golfTab" role="tab" aria-selected="false">Golf</button><button id="adminTab" role="tab" aria-selected="false">Admin</button></div></section>
 <section id="adminView" class="panel"><div class="panelhead"><div><div class="eyebrow">Club administrator application</div><h2>Verify your club affiliation</h2><p class="muted small">Applications are reviewed by the platform administrator before club management access is granted.</p></div><span class="pill">Approval required</span></div>
 <form id="applicationForm"><div class="grid">
 <div class="field"><label for="clubName">Golf club *</label><input id="clubName" name="clubName" list="clubOptions" placeholder="Start typing your club" required><datalist id="clubOptions"></datalist></div>
@@ -70,7 +70,7 @@ async function openClub(slug,pending){const c=clubs.find(x=>x.slug===slug)||{nam
 $('golfTab').onclick=()=>{show('golf');history.replaceState({},'',location.pathname);};$('adminTab').onclick=()=>{show('admin');history.replaceState({},'',location.pathname);};$('backBtn').onclick=()=>{show('golf');history.replaceState({},'',location.pathname);};$('clubSearch').addEventListener('input',e=>renderClubs(e.target.value));$('footerGolf').onclick=e=>{e.preventDefault();show('golf');window.scrollTo({top:0,behavior:'smooth'});};$('footerAdmin').onclick=e=>{e.preventDefault();show('admin');window.scrollTo({top:0,behavior:'smooth'});};
 $('applicationForm').addEventListener('submit',async e=>{e.preventDefault();const submit=e.currentTarget.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Submitting…';try{const clubName=$('clubName').value.trim();const c=await window.saveClubApplication({clubName,role:$('role').value,name:$('applicant').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),website:$('website').value.trim(),details:$('details').value.trim()});if(!c)throw new Error('The application could not be saved. Please try again.');openClub(c.slug,true);}catch(err){alert(err.message||'Unable to submit application.');}finally{submit.disabled=false;submit.textContent='Submit admin application';}});
 $('clubOptions').innerHTML=clubs.map(c=>'<option value="'+c.name+'">').join('');renderClubs();
-const params=new URLSearchParams(location.search);if(params.has('club'))openClub(params.get('club'),params.get('application')==='pending');else show('admin');
+const params=new URLSearchParams(location.search);if(params.has('club'))openClub(params.get('club'),params.get('application')==='pending');else show('golf');
 </script>
 <!-- AdSense: after your site is approved, insert Google's official AdSense script in <head> using your own ca-pub publisher ID. Replace the two labelled ad placeholders with approved responsive ad units. Do not publish a placeholder publisher ID. -->
 
