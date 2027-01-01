@@ -301,8 +301,8 @@ window.loadClubBookings = async (slug) => {
  if(error){box.innerHTML='<div class="notice">Unable to load bookings: '+esc(error.message)+'</div>';return;}
  if(!sheets?.length){box.innerHTML='<div class="empty">No tee sheets have been published yet. Please check back with the club.</div>';return;}
  const ids=sheets.map(s=>s.id);
- const {data:times,timeErr}=await supabase.from('tee_times').select('id,tee_sheet_id,tee_time,capacity,spots_remaining').in('tee_sheet_id',ids).gt('spots_remaining',0).order('tee_time');
- if(timeErr){box.innerHTML='<div class="notice">Unable to load tee times: '+esc(timeErr.message)+'</div>';return;}
+ const {data:times,error:timeError}=await supabase.from('tee_times').select('id,tee_sheet_id,tee_time,capacity,spots_remaining').in('tee_sheet_id',ids).gt('spots_remaining',0).order('tee_time');
+ if(timeError){box.innerHTML='<div class="notice">Unable to load tee times: '+esc(timeError.message)+'</div>';return;}
  box.innerHTML=sheets.map(s=>{const rows=(times||[]).filter(t=>t.tee_sheet_id===s.id);return '<article class="clubcard" style="display:block;margin-bottom:14px"><div><h3>'+esc(s.title)+'</h3><p>'+new Date(s.play_date+'T00:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+esc(s.course_name||club.name)+' · '+esc(s.booking_type)+'</p></div><div class="grid" style="margin-top:12px">'+(rows.length?rows.map(t=>'<div class="clubcard"><div><strong>'+esc(t.tee_time.slice(0,5))+'</strong><p>'+t.spots_remaining+' places remaining</p></div><button class="btn" data-book="'+t.id+'" data-club="'+club.id+'">Book</button></div>').join(''):'<div class="muted small">No places currently available.</div>')+'</div></article>';}).join('');
  box.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>showBookingDialog(b.dataset.book,b.dataset.club));
 };
@@ -355,6 +355,12 @@ document.getElementById('adminSignOut').onclick=async()=>{await supabase.auth.si
 document.getElementById('refreshApplications').onclick=loadApplications;document.getElementById('refreshSupport').onclick=loadSupportMessages;
 supabase.auth.onAuthStateChange(()=>{setTimeout(checkAdminSession,0);});
 checkAdminSession();
+// The classic page script can render a direct club URL before this module finishes loading.
+// Re-run the public tee-sheet load now that the Supabase client is ready.
+const initialClubParams=new URLSearchParams(location.search);
+if(initialClubParams.has('club')&&initialClubParams.get('application')!=='pending'){
+  window.loadClubBookings(initialClubParams.get('club'));
+}
 
 </script>
 \n</body></html>
