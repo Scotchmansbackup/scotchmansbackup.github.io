@@ -401,9 +401,10 @@ async function loadClubSheets(){
  const {data,error}=await supabase.from('tee_sheets').select('id,title,play_date,booking_type,start_time,end_time,interval_minutes,spots_per_time,status').eq('club_id',clubId).order('play_date',{ascending:false});
  if(error){box.innerHTML='<div class="notice">Unable to load tee sheets: '+esc(error.message)+'</div>';return;}
  if(!data?.length){box.innerHTML='<div class="empty">No tee sheets created yet.</div>';return;}
- box.innerHTML=data.map(s=>'<article class="clubcard" style="display:block;margin-bottom:12px"><strong>'+esc(s.title)+'</strong><p>'+esc(s.play_date)+' · '+esc(s.booking_type)+' · '+esc(s.start_time)+'–'+esc(s.end_time)+' · '+s.spots_per_time+' players · '+esc(s.status)+'</p><div class="actions">'+(s.status==='draft'?'<button class="btn" data-publish="'+s.id+'">Publish</button>':'<button class="btn light" data-unpublish="'+s.id+'">Unpublish</button>')+'<button class="btn light" data-sheetbookings="'+s.id+'">View bookings</button></div></article>').join('');
+ box.innerHTML=data.map(s=>'<article class="clubcard" style="display:block;margin-bottom:12px"><strong>'+esc(s.title)+'</strong><p>'+esc(s.play_date)+' · '+esc(s.booking_type)+' · '+esc(s.start_time)+'–'+esc(s.end_time)+' · '+s.spots_per_time+' players · '+esc(s.status)+'</p><div class="actions">'+(s.status==='draft'?'<button class="btn" data-publish="'+s.id+'">Publish</button>':s.status==='published'?'<button class="btn light" data-unpublish="'+s.id+'">Unpublish</button><button class="btn light" data-close-sheet="'+s.id+'">Close sheet</button>':'<span class="pill">Closed</span>')+'<button class="btn light" data-sheetbookings="'+s.id+'">View bookings</button></div></article>').join('');
  box.querySelectorAll('[data-publish]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.publish,'published'));
  box.querySelectorAll('[data-unpublish]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.unpublish,'draft'));
+ box.querySelectorAll('[data-close-sheet]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.closeSheet,'closed'));
  box.querySelectorAll('[data-sheetbookings]').forEach(b=>b.onclick=()=>loadClubBookingsAdmin(b.dataset.sheetbookings));
 }
 async function changeSheetStatus(id,status){
