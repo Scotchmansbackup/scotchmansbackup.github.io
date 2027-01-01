@@ -26,10 +26,31 @@
 <div class="field"><label for="email">Work email address *</label><input id="email" type="email" autocomplete="email" placeholder="you@yourclub.com.au" required></div>
 <div class="field"><label for="phone">Contact phone *</label><input id="phone" type="tel" autocomplete="tel" required></div>
 <div class="field"><label for="website">Club website</label><input id="website" type="url" placeholder="https://"></div>
-<div class="field full"><label for="proof">Proof of affiliation *</label><input id="proof" type="file" accept=".pdf,.jpg,.jpeg,.png"><span class="hint">For example, a club staff ID, official club email confirmation, letter of appointment or committee authorisation. Secure proof-file upload is not yet enabled; do not submit sensitive documents through this form yet.</span></div>
+<div class="field full"><label for="proof">Proof of affiliation *</label><input id="proof" type="file" accept=".pdf,.jpg,.jpeg,.png" required><span class="hint">Upload a club staff ID, official club email confirmation, letter of appointment or committee authorisation (PDF, JPG or PNG; maximum 5 MB). Files are stored privately and only platform administrators can access them.</span></div>
 <div class="field full"><label for="details">Additional information</label><textarea id="details" placeholder="Tell us how you are affiliated with the club and why you need administrator access."></textarea></div>
 </div><div class="actions"><button class="btn" type="submit">Submit admin application</button><span class="hint">Submitting opens a sample club page with a pending-review notice.</span></div></form></details>
 <div style="height:1px;background:var(--line);margin:28px 0"></div>
+<section id="clubAdminWorkspace" class="panel" aria-label="Club administrator dashboard" style="margin-top:24px">
+ <div class="eyebrow">Club management</div><h2>Club administrator dashboard</h2>
+ <p class="muted small">Approved club administrators can manage tee sheets and review member booking requests here.</p>
+ <div id="clubAdminLogin" class="grid"><div class="field"><label for="clubAdminEmail">Administrator email</label><input id="clubAdminEmail" type="email" autocomplete="username" placeholder="Your approved club email"></div><div class="field"><label for="clubAdminPassword">Password</label><input id="clubAdminPassword" type="password" autocomplete="current-password"></div><div class="actions"><button class="btn" id="clubAdminSignIn" type="button">Sign in to club dashboard</button><span id="clubAdminLoginStatus" class="hint" role="status"></span></div></div>
+ <div id="clubAdminPanel" class="hidden"><div class="actions" style="justify-content:space-between"><strong id="clubAdminIdentity"></strong><button class="btn light" id="clubAdminSignOut" type="button">Sign out</button></div>
+ <div class="field"><label for="managedClubSelect">Your approved club</label><select id="managedClubSelect"></select></div>
+ <div class="notice" id="clubAdminNotice">You can only manage clubs assigned to your signed-in account.</div>
+ <h3>Create a tee sheet</h3><form id="teeSheetForm"><div class="grid">
+ <div class="field"><label for="sheetTitle">Competition / booking title *</label><input id="sheetTitle" required placeholder="Saturday Stableford"></div>
+ <div class="field"><label for="sheetDate">Play date *</label><input id="sheetDate" type="date" required></div>
+ <div class="field"><label for="sheetCourse">Course / course layout</label><input id="sheetCourse" placeholder="Main course"></div>
+ <div class="field"><label for="sheetType">Booking type *</label><select id="sheetType" required><option value="Members">Members</option><option value="Visitors">Visitors</option><option value="Members and visitors">Members and visitors</option><option value="Competition">Competition</option></select></div>
+ <div class="field"><label for="sheetStart">First tee time *</label><input id="sheetStart" type="time" value="07:00" required></div>
+ <div class="field"><label for="sheetEnd">Last tee time *</label><input id="sheetEnd" type="time" value="11:00" required></div>
+ <div class="field"><label for="sheetInterval">Minutes between tee times</label><select id="sheetInterval"><option>8</option><option selected>10</option><option>12</option><option>15</option></select></div>
+ <div class="field"><label for="sheetCapacity">Players per tee time</label><select id="sheetCapacity"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></div>
+ </div><div class="actions"><button class="btn" type="submit">Create draft tee sheet</button><span id="teeSheetStatus" class="hint" role="status"></span></div></form>
+ <div class="panelhead" style="margin-top:26px"><div><h3>Your tee sheets</h3><p class="muted small">Publish a draft when it is ready for golfers.</p></div><button id="refreshClubSheets" class="btn light" type="button">Refresh</button></div><div id="clubSheetList"><div class="empty">Loading your tee sheets…</div></div>
+ <div class="panelhead" style="margin-top:26px"><div><h3>Member bookings</h3><p class="muted small">Review and update booking requests for your club.</p></div><button id="refreshClubBookings" class="btn light" type="button">Refresh</button></div><div id="clubBookingList"><div class="empty">Select a club to load bookings.</div></div>
+ </div>
+</section>
 <section id="platformAdmin" aria-label="Platform administrator dashboard">
  <div class="panelhead"><div><div class="eyebrow">Restricted area</div><h2>Platform administrator</h2><p class="muted small">Sign in with the platform owner account to review club applications.</p></div><span class="pill">Owner access only</span></div>
  <div id="adminLogin">
@@ -283,7 +304,7 @@ $('golfTab').onclick=()=>{show('golf');history.replaceState({},'',location.pathn
 $('contactTab').onclick=()=>{$('helpPanel').classList.add('hidden');$('contactPanel').classList.remove('hidden');$('helpTab').classList.remove('active');$('contactTab').classList.add('active');$('helpTab').setAttribute('aria-selected','false');$('contactTab').setAttribute('aria-selected','true');};$('helpTab').onclick=()=>{$('contactPanel').classList.add('hidden');$('helpPanel').classList.remove('hidden');$('contactTab').classList.remove('active');$('helpTab').classList.add('active');$('contactTab').setAttribute('aria-selected','false');$('helpTab').setAttribute('aria-selected','true');};$('contactForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button[type=submit]'),status=$('contactStatus');btn.disabled=true;btn.textContent='Sending…';status.textContent='';try{if(!window.submitSupportMessage)throw new Error('Support service is still loading. Please try again.');await window.submitSupportMessage({name:$('contactName').value.trim(),email:$('contactEmail').value.trim(),subject:$('contactSubject').value.trim(),message:$('contactMessage').value.trim()});form.reset();status.textContent='Your message has been sent successfully. Thank you — we will get back to you.';status.className='pill';}catch(err){status.textContent='We could not send your message. Please try again later.';status.className='hint';}finally{btn.disabled=false;btn.textContent='Send message to site admin';}};$('clubSelect').innerHTML='<option value="">Choose a golf club…</option>'+clubs.map(c=>'<option value="'+c.slug+'">'+c.name+'</option>').join('');
 $('clubDirectoryCount').textContent=clubs.length+' Victorian golf clubs and courses listed. Directory is being expanded and verified.';
 $('clubSelect').addEventListener('change',e=>{if(e.target.value)openClub(e.target.value,false);});$('footerGolf').onclick=e=>{e.preventDefault();show('golf');window.scrollTo({top:0,behavior:'smooth'});};$('footerAdmin').onclick=e=>{e.preventDefault();show('admin');window.scrollTo({top:0,behavior:'smooth'});};
-$('applicationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const submit=form.querySelector('button[type="submit"]');let status=form.querySelector('#applicationSubmitStatus');if(!status){status=document.createElement('p');status.id='applicationSubmitStatus';status.className='hint';status.setAttribute('role','status');status.setAttribute('aria-live','polite');submit.parentElement.appendChild(status);}if(!form.reportValidity())return;submit.disabled=true;submit.textContent='Submitting…';status.textContent='Sending your application securely…';status.style.color='';try{if(typeof window.saveClubApplication!=='function')throw new Error('The application service is still loading. Please wait a moment and try again.');const clubName=$('clubName').value.trim();if(!clubName)throw new Error('Please select your golf club.');const c=await window.saveClubApplication({clubName,role:$('role').value,name:$('applicant').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),website:$('website').value.trim(),details:$('details').value.trim()});if(!c)throw new Error('The application could not be saved. Please try again.');status.textContent='Application submitted. Opening your pending-review page…';openClub(c.slug,true);}catch(err){status.textContent=err.message||'Unable to submit application. Please try again.';status.style.color='#b42318';}finally{submit.disabled=false;submit.textContent='Submit admin application';}});
+$('applicationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const submit=form.querySelector('button[type="submit"]');let status=form.querySelector('#applicationSubmitStatus');if(!status){status=document.createElement('p');status.id='applicationSubmitStatus';status.className='hint';status.setAttribute('role','status');status.setAttribute('aria-live','polite');submit.parentElement.appendChild(status);}if(!form.reportValidity())return;submit.disabled=true;submit.textContent='Submitting…';status.textContent='Sending your application securely…';status.style.color='';try{if(typeof window.saveClubApplication!=='function')throw new Error('The application service is still loading. Please wait a moment and try again.');const clubName=$('clubName').value.trim();if(!clubName)throw new Error('Please select your golf club.');const c=await window.saveClubApplication({clubName,role:$('role').value,name:$('applicant').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),website:$('website').value.trim(),details:$('details').value.trim(),proofFile:$('proof').files[0]||null});if(!c)throw new Error('The application could not be saved. Please try again.');status.textContent='Application submitted. Opening your pending-review page…';openClub(c.slug,true);}catch(err){status.textContent=err.message||'Unable to submit application. Please try again.';status.style.color='#b42318';}finally{submit.disabled=false;submit.textContent='Submit admin application';}});
 $('clubName').innerHTML='<option value="">Select your golf club…</option>'+clubs.map(c=>'<option value="'+c.name+'">'+c.name+'</option>').join('');renderClubs();
 const params=new URLSearchParams(location.search);if(params.has('club'))openClub(params.get('club'),params.get('application')==='pending');else show('golf');
 </script>
@@ -315,9 +336,16 @@ function showBookingDialog(teeTimeId,clubId){
  const notes=prompt('Booking notes (optional):')||'';
  (async()=>{const b=document.querySelector('[data-book="'+teeTimeId+'"]');if(b)b.disabled=true;const {data,error}=await supabase.rpc('reserve_tee_time',{p_tee_time_id:teeTimeId,p_golfer_name:name.trim(),p_golfer_email:email.trim(),p_golfer_phone:phone.trim()||null,p_players:players,p_notes:notes.trim()||null});if(error){alert('Booking failed: '+error.message);if(b)b.disabled=false;return;}alert('Booking request submitted. Please check with the club for confirmation.');const slug=new URLSearchParams(location.search).get('club');if(slug)await window.loadClubBookings(slug);})().catch(e=>alert(e.message||'Booking failed.'));
 }
-window.saveClubApplication = async ({clubName,role,name,email,phone,website,details}) => {
+window.saveClubApplication = async ({clubName,role,name,email,phone,website,details,proofFile}) => {
+  if(!proofFile) throw new Error('Please attach proof of club affiliation.');
+  if(proofFile.size>5*1024*1024) throw new Error('Proof file must be 5 MB or smaller.');
+  if(!['application/pdf','image/jpeg','image/png'].includes(proofFile.type)) throw new Error('Upload a PDF, JPG or PNG file.');
+  const safeName=proofFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const proofPath='applications/'+crypto.randomUUID()+'-'+safeName;
+  const {error:uploadError}=await supabase.storage.from('club-application-proof').upload(proofPath,proofFile,{upsert:false,contentType:proofFile.type});
+  if(uploadError) throw new Error('Secure proof upload failed: '+uploadError.message);
   const { data: club } = await supabase.from('clubs').select('id,slug,name').eq('name',clubName).eq('status','active').maybeSingle();
-  const payload = {club_id:club?.id ?? null,requested_club_name:club?.name ?? clubName,applicant_name:name,applicant_email:email,applicant_phone:phone,applicant_role:role,club_website:website||null,additional_information:details||null};
+  const payload = {club_id:club?.id ?? null,requested_club_name:club?.name ?? clubName,applicant_name:name,applicant_email:email,applicant_phone:phone,applicant_role:role,club_website:website||null,additional_information:details||null,proof_storage_path:proofPath};
   const { error } = await supabase.from('club_admin_applications').insert(payload);
   if(error) throw new Error('Application submission failed: '+error.message);
   const slug=club?.slug ?? clubName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -331,7 +359,8 @@ async function loadApplications(){
  const pending=(data||[]).filter(a=>a.status==='pending');
  document.getElementById('pendingCount').textContent=pending.length+' pending';
  if(!data?.length){queue.innerHTML='<div class="empty">No applications have been submitted yet.</div>';return;}
- queue.innerHTML=data.map(a=>'<article class="clubcard" style="display:block;margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>'+esc(a.requested_club_name)+'</h3><p>'+esc(a.applicant_name)+' · '+esc(a.applicant_role)+'</p><p>'+esc(a.applicant_email)+' · '+esc(a.applicant_phone)+'</p><p>Submitted '+new Date(a.created_at).toLocaleString()+'</p></div><span class="pill">'+esc(a.status.toUpperCase())+'</span></div>'+(a.club_website?'<p><a href="'+esc(a.club_website)+'" target="_blank" rel="noopener">Club website</a></p>':'')+(a.additional_information?'<p class="small">'+esc(a.additional_information)+'</p>':'')+(a.status==='pending'?'<div class="actions"><button class="btn" data-approve="'+a.id+'">Approve application</button><button class="btn light" data-reject="'+a.id+'">Reject</button></div>':'')+'</article>').join('');
+ queue.innerHTML=data.map(a=>'<article class="clubcard" style="display:block;margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>'+esc(a.requested_club_name)+'</h3><p>'+esc(a.applicant_name)+' · '+esc(a.applicant_role)+'</p><p>'+esc(a.applicant_email)+' · '+esc(a.applicant_phone)+'</p><p>Submitted '+new Date(a.created_at).toLocaleString()+'</p></div><span class="pill">'+esc(a.status.toUpperCase())+'</span></div>'+(a.proof_storage_path?'<p><button class="btn light" data-proof="'+esc(a.proof_storage_path)+'">View private proof of affiliation</button></p>':'')+(a.club_website?'<p><a href="'+esc(a.club_website)+'" target="_blank" rel="noopener">Club website</a></p>':'')+(a.additional_information?'<p class="small">'+esc(a.additional_information)+'</p>':'')+(a.status==='pending'?'<div class="actions"><button class="btn" data-approve="'+a.id+'">Approve application</button><button class="btn light" data-reject="'+a.id+'">Reject</button></div>':'')+'</article>').join('');
+ queue.querySelectorAll('[data-proof]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {data,error}=await supabase.storage.from('club-application-proof').createSignedUrl(b.dataset.proof,300);if(error){alert('Could not open private proof: '+error.message);b.disabled=false;return;}window.open(data.signedUrl,'_blank','noopener');b.disabled=false;});
  queue.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{if(!confirm('Approve this club administrator application?'))return;b.disabled=true;const {data,error}=await supabase.rpc('approve_club_application',{p_application_id:b.dataset.approve});if(error){alert('Approval failed: '+error.message);b.disabled=false;return;}const result=Array.isArray(data)?data[0]:data;alert('Application approved for '+(result?.club_name||'the club')+'. '+(result?.admin_account_ready?'Club admin account assigned.':'Applicant must create/sign in to an account with their application email before admin access can be assigned.'));await loadApplications();});
  queue.querySelectorAll('[data-reject]').forEach(b=>b.onclick=async()=>{const note=prompt('Optional reason for rejection:','');if(note===null)return;b.disabled=true;const {error}=await supabase.from('club_admin_applications').update({status:'rejected',review_notes:note,reviewed_at:new Date().toISOString(),reviewed_by:(await supabase.auth.getUser()).data.user?.id}).eq('id',b.dataset.reject).eq('status','pending');if(error){alert('Rejection failed: '+error.message);b.disabled=false;return;}await loadApplications();});
 }
@@ -355,6 +384,60 @@ document.getElementById('adminSignOut').onclick=async()=>{await supabase.auth.si
 document.getElementById('refreshApplications').onclick=loadApplications;document.getElementById('refreshSupport').onclick=loadSupportMessages;
 supabase.auth.onAuthStateChange(()=>{setTimeout(checkAdminSession,0);});
 checkAdminSession();
+async function loadClubAdminDashboard(){
+ const status=document.getElementById('clubAdminLoginStatus');
+ const {data:{user}}=await supabase.auth.getUser();
+ if(!user){document.getElementById('clubAdminLogin').classList.remove('hidden');document.getElementById('clubAdminPanel').classList.add('hidden');return;}
+ const {data:assignments,error}=await supabase.from('club_admins').select('club_id,role,clubs(id,name,slug)').eq('user_id',user.id).eq('active',true);
+ if(error){status.textContent='Could not check club access: '+error.message;return;}
+ if(!assignments?.length){status.textContent='This account has no approved club administrator access. Use the email address on your approved application.';document.getElementById('clubAdminLogin').classList.remove('hidden');document.getElementById('clubAdminPanel').classList.add('hidden');return;}
+ document.getElementById('clubAdminLogin').classList.add('hidden');document.getElementById('clubAdminPanel').classList.remove('hidden');document.getElementById('clubAdminIdentity').textContent='Signed in: '+user.email;
+ const sel=document.getElementById('managedClubSelect');sel.innerHTML=assignments.map(a=>'<option value="'+a.club_id+'">'+esc(a.clubs?.name||'Your club')+'</option>').join('');
+ await loadClubSheets();await loadClubBookingsAdmin();
+}
+async function loadClubSheets(){
+ const clubId=document.getElementById('managedClubSelect').value,box=document.getElementById('clubSheetList');if(!clubId)return;
+ const {data,error}=await supabase.from('tee_sheets').select('id,title,play_date,booking_type,start_time,end_time,interval_minutes,spots_per_time,status').eq('club_id',clubId).order('play_date',{ascending:false});
+ if(error){box.innerHTML='<div class="notice">Unable to load tee sheets: '+esc(error.message)+'</div>';return;}
+ if(!data?.length){box.innerHTML='<div class="empty">No tee sheets created yet.</div>';return;}
+ box.innerHTML=data.map(s=>'<article class="clubcard" style="display:block;margin-bottom:12px"><strong>'+esc(s.title)+'</strong><p>'+esc(s.play_date)+' · '+esc(s.booking_type)+' · '+esc(s.start_time)+'–'+esc(s.end_time)+' · '+s.spots_per_time+' players · '+esc(s.status)+'</p><div class="actions">'+(s.status==='draft'?'<button class="btn" data-publish="'+s.id+'">Publish</button>':'<button class="btn light" data-unpublish="'+s.id+'">Unpublish</button>')+'<button class="btn light" data-sheetbookings="'+s.id+'">View bookings</button></div></article>').join('');
+ box.querySelectorAll('[data-publish]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.publish,'published'));
+ box.querySelectorAll('[data-unpublish]').forEach(b=>b.onclick=()=>changeSheetStatus(b.dataset.unpublish,'draft'));
+ box.querySelectorAll('[data-sheetbookings]').forEach(b=>b.onclick=()=>loadClubBookingsAdmin(b.dataset.sheetbookings));
+}
+async function changeSheetStatus(id,status){
+ const {error}=await supabase.from('tee_sheets').update({status}).eq('id',id);if(error){alert('Could not update tee sheet: '+error.message);return;}await loadClubSheets();
+}
+async function loadClubBookingsAdmin(sheetId){
+ const clubId=document.getElementById('managedClubSelect').value,box=document.getElementById('clubBookingList');if(!clubId)return;
+ let q=supabase.from('bookings').select('id,tee_time_id,golfer_name,golfer_email,golfer_phone,players,notes,status,created_at,tee_times(tee_time,tee_sheet_id,tee_sheets(title,play_date))').eq('club_id',clubId).order('created_at',{ascending:false});
+ const {data,error}=await q;
+ if(error){box.innerHTML='<div class="notice">Unable to load bookings: '+esc(error.message)+'</div>';return;}
+ const rows=(data||[]).filter(b=>!sheetId||b.tee_times?.tee_sheet_id===sheetId);
+ if(!rows.length){box.innerHTML='<div class="empty">No bookings found.</div>';return;}
+ box.innerHTML=rows.map(b=>'<article class="clubcard" style="display:block;margin-bottom:10px"><strong>'+esc(b.golfer_name)+'</strong><p>'+esc(b.tee_times?.tee_sheets?.title||'Tee sheet')+' · '+esc(b.tee_times?.tee_sheets?.play_date||'')+' · '+esc(b.tee_times?.tee_time?.tee_time||'')+'</p><p>'+esc(b.golfer_email)+' · '+b.players+' player(s) · '+esc(b.status)+'</p>'+(b.notes?'<p>'+esc(b.notes)+'</p>':'')+'<div class="actions"><button class="btn light" data-bookstatus="'+b.id+'" data-status="confirmed">Confirm</button><button class="btn light" data-bookstatus="'+b.id+'" data-status="cancelled">Cancel</button></div></article>').join('');
+ box.querySelectorAll('[data-bookstatus]').forEach(b=>b.onclick=async()=>{const {error}=await supabase.from('bookings').update({status:b.dataset.status}).eq('id',b.dataset.bookstatus);if(error){alert('Could not update booking: '+error.message);return;}await loadClubBookingsAdmin(sheetId);});
+}
+document.getElementById('clubAdminSignIn').onclick=async()=>{const e=document.getElementById('clubAdminEmail').value.trim(),p=document.getElementById('clubAdminPassword').value,s=document.getElementById('clubAdminLoginStatus');s.textContent='Signing in…';const {error}=await supabase.auth.signInWithPassword({email:e,password:p});if(error){s.textContent=error.message;return;}s.textContent='';await loadClubAdminDashboard();};
+document.getElementById('clubAdminSignOut').onclick=async()=>{await supabase.auth.signOut();await loadClubAdminDashboard();};
+document.getElementById('managedClubSelect').onchange=()=>{loadClubSheets();loadClubBookingsAdmin();};
+document.getElementById('refreshClubSheets').onclick=loadClubSheets;document.getElementById('refreshClubBookings').onclick=()=>loadClubBookingsAdmin();
+document.getElementById('teeSheetForm').onsubmit=async e=>{
+ e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button[type=submit]'),msg=document.getElementById('teeSheetStatus'),clubId=document.getElementById('managedClubSelect').value;
+ const start=document.getElementById('sheetStart').value,end=document.getElementById('sheetEnd').value,interval=Number(document.getElementById('sheetInterval').value),capacity=Number(document.getElementById('sheetCapacity').value);
+ const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
+ if(mins(end)<mins(start)){msg.textContent='Last tee time must be after the first tee time.';return;}
+ const count=Math.floor((mins(end)-mins(start))/interval)+1;if(count>100){msg.textContent='Please use a shorter time range or a larger interval (maximum 100 tee times).';return;}
+ btn.disabled=true;msg.textContent='Creating draft…';
+ try{
+ const {data:sheet,error}=await supabase.from('tee_sheets').insert({club_id:clubId,title:document.getElementById('sheetTitle').value.trim(),play_date:document.getElementById('sheetDate').value,course_name:document.getElementById('sheetCourse').value.trim()||null,booking_type:document.getElementById('sheetType').value,start_time:start,end_time:end,interval_minutes:interval,spots_per_time:capacity,status:'draft',created_by:(await supabase.auth.getUser()).data.user.id}).select('id').single();
+ if(error)throw error;
+ const times=Array.from({length:count},(_,i)=>{const n=mins(start)+i*interval;return {tee_sheet_id:sheet.id,tee_time:String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+':00',capacity,spots_remaining:capacity};});
+ const {error:timeError}=await supabase.from('tee_times').insert(times);if(timeError){await supabase.from('tee_sheets').delete().eq('id',sheet.id);throw timeError;}
+ msg.textContent='Draft tee sheet created with '+count+' tee times.';form.reset();document.getElementById('sheetStart').value='07:00';document.getElementById('sheetEnd').value='11:00';await loadClubSheets();
+ }catch(err){msg.textContent='Could not create tee sheet: '+(err.message||'Unknown error');}finally{btn.disabled=false;}
+};
+loadClubAdminDashboard();
 // The classic page script can render a direct club URL before this module finishes loading.
 // Re-run the public tee-sheet load now that the Supabase client is ready.
 const initialClubParams=new URLSearchParams(location.search);
